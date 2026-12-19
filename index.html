@@ -525,7 +525,12 @@ let faceCounted = false;
 let multipleCounted = false;
 
 let misconductCount = 0;
-
+const misconductCounts = {
+  eyes_away: 0,
+  head_turned: 0,
+  face_missing: 0,
+  multiple_people: 0
+};
 const video = document.getElementById("camera");
 
 const EYE_TIME = 5000;
