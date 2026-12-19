@@ -363,16 +363,34 @@ function message(id,text){
  const el=document.getElementById(id);
  el.textContent=text;
  el.classList.remove("hidden");
-}
 function login(){
- const n=document.getElementById("name").value.trim();
- const c=document.getElementById("code").value.trim();
- if(!n||!c){message("message","Please enter your name and examination code.");return;}
- if(n.toLowerCase()===demo.name.toLowerCase()&&c===demo.code){
-  participant={name:demo.name,team:demo.team};
+  const n = document.getElementById("name").value.trim();
+  const c = document.getElementById("code").value.trim().toUpperCase();
+
+  if(!n || !c){
+    message("message","Please enter your registered name and unique code.");
+    return;
+  }
+
+  const person = participants[c];
+
+  if(!person || person.name.toLowerCase() !== n.toLowerCase()){
+    message("message","Invalid name or examination code. Please check your details.");
+    return;
+  }
+
+  participant = {
+    name: person.name,
+    code: c,
+    team: person.team
+  };
+
   document.getElementById("message").classList.add("hidden");
-  document.getElementById("teamName").textContent="Assigned team: "+participant.team;
+  document.getElementById("teamName").textContent =
+    "Assigned team: " + participant.team;
+
   show("instructions");
+}
  }else message("message","Invalid name or examination code.");
 }
 function adminLogin(){
