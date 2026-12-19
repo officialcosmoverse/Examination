@@ -635,7 +635,7 @@ function monitor() {
       faceStart ??= now;
 
       if (now - faceStart >= OTHER_TIME && !faceCounted) {
-        warning("No face detected for 1 second.");
+       warning("face_missing", "No face detected for 1 second.");
         faceCounted = true;
       }
     } else {
@@ -648,7 +648,7 @@ function monitor() {
       multipleStart ??= now;
 
       if (now - multipleStart >= OTHER_TIME && !multipleCounted) {
-        warning("Multiple people detected.");
+        warning("multiple_people", "Multiple people detected.");
         multipleCounted = true;
       }
     } else {
@@ -678,7 +678,7 @@ function monitor() {
           eyeStart ??= now;
 
           if (now - eyeStart >= EYE_TIME && !eyeCounted) {
-            warning("Eyes looking away for 5 seconds.");
+            warning("eyes_away", "Eyes looking away for 5 seconds.");
             eyeCounted = true;
           }
         } else {
@@ -695,7 +695,7 @@ function monitor() {
           headStart ??= now;
 
           if (now - headStart >= OTHER_TIME && !headCounted) {
-            warning("Head turned away for 1 second.");
+            "warning(""head_turned"", ""Head turned away for 1 second."");"
             headCounted = true;
           }
         } else {
