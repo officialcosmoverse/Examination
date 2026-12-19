@@ -536,10 +536,10 @@ const video = document.getElementById("camera");
 const EYE_TIME = 5000;
 const OTHER_TIME = 1000;
 
-function warning(message) {
+function warning(category, message) {
   misconductCount++;
+  misconductCounts[category]++;
 
-  // Connect this to your existing examination warning function.
   if (typeof window.showWarning === "function") {
     window.showWarning(message);
   } else {
