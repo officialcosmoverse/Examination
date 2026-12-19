@@ -9,7 +9,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#fff;color:#222}
-header{padding:20px 8%;border-bottom:1px solid #eee;display:flex;justify-content:space-between}
+header{padding:20px 8%;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:22px;font-weight:bold;letter-spacing:2px}
 .logo span{color:#777}
 .container{max-width:700px;margin:40px auto;padding:20px}
@@ -31,13 +31,18 @@ button:hover{background:#444}
 .success{background:#effaf1;border:1px solid #16803d;color:#176b35;padding:12px;margin:10px 0;border-radius:7px}
 video{width:100%;max-height:240px;background:#111;border-radius:8px;margin-top:12px}
 footer{text-align:center;padding:25px;color:#888;margin-top:40px}
+.admin-item{border:1px solid #ddd;padding:15px;margin-top:15px;border-radius:7px}
+.admin-item pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;margin-top:12px}
 </style>
 </head>
 <body>
 
 <header>
 <div class="logo">COSMO<span>VERSE</span></div>
-<div style="font-size:13px;color:#777">Online Examination</div>
+<div>
+<span style="font-size:13px;color:#777">Online Examination</span>
+<button onclick="show('adminLogin')">Admin</button>
+</div>
 </header>
 
 <main class="container">
@@ -104,13 +109,39 @@ Camera access is requested when you start. Camera frames are processed locally. 
 </div>
 </section>
 
+<section id="adminLogin" class="hidden">
+<h1>Admin Login</h1>
+<div class="card">
+<label>Admin ID</label>
+<input id="adminId" type="password" placeholder="Enter Admin ID">
+<button class="full" onclick="adminLogin()">Open Dashboard</button>
+<button class="full" onclick="show('login')">Back to participant login</button>
+<div id="adminMessage" class="notice hidden"></div>
+</div>
+</section>
+
+<section id="adminDashboard" class="hidden">
+<h1>Admin Dashboard</h1>
+<p>COSMOVERSE Examination Submissions</p>
+<div class="card">
+<h3>Submitted examinations</h3>
+<button onclick="loadSubmissions()">Refresh submissions</button>
+<p id="submissionCount" class="notice">Press refresh to load submissions.</p>
+<div id="submissionList"></div>
+<button class="full" onclick="adminLogout()">Logout</button>
+</div>
+</section>
+
 </main>
+
 <footer>COSMOVERSE · Question · Learn · Discover</footer>
 
 <script>
 const SUPABASE_URL="https://ebhjivpxpymhwqgqgvby.supabase.co";
 const SUPABASE_KEY="PASTE_YOUR_PUBLISHABLE_KEY_HERE";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const ADMIN_ID="ff98602c-9985-4733-a553-d247ccbc174a";
 
 const demo={
  name:"Md Eshaq Patni",
@@ -284,13 +315,27 @@ const banks={
 ["What is the Tolman–Oppenheimer–Volkoff limit about?",["Maximum stable neutron-star mass","Planet temperature","Galaxy size","Star colour"],0]
 ]
 };
-let participant=null,current=0,answers={},time=1800;
-let interval=null,active=false,stream=null,questions=[];
+
+<script>
+let participant=null;
+let current=0;
+let answers={};
+let time=1800;
+let interval=null;
+let active=false;
+let stream=null;
+let questions=[];
 
 function show(id){
- ["login","instructions","exam","submitted"].forEach(x=>{
+ const sections=[
+  "login","instructions","exam","submitted",
+  "adminLogin","adminDashboard"
+ ];
+
+ sections.forEach(x=>{
   document.getElementById(x).classList.add("hidden");
  });
+
  document.getElementById(id).classList.remove("hidden");
 }
 
@@ -303,20 +348,104 @@ function login(){
 
  if(n.toLowerCase()===demo.name.toLowerCase()&&c===demo.code){
   participant={name:demo.name,team:demo.team};
+
   document.getElementById("teamName").textContent=
    "Assigned team: "+participant.team;
+
   show("instructions");
  }else{
   m.textContent="Invalid name or examination code.";
  }
 }
 
+/* ADMIN DASHBOARD */
+
+const ADMIN_ID="ff98602c-9985-4733-a553-d247ccbc174a";
+
+function adminLogin(){
+ const entered=document.getElementById("adminId").value.trim();
+ const message=document.getElementById("adminMessage");
+
+ message.classList.remove("hidden");
+
+ if(entered!==ADMIN_ID){
+  message.textContent="Invalid Admin ID.";
+  return;
+ }
+
+ show("adminDashboard");
+ loadSubmissions();
+}
+
+function adminLogout(){
+ document.getElementById("adminId").value="";
+ show("login");
+}
+
+async function loadSubmissions(){
+ const list=document.getElementById("submissionList");
+ const count=document.getElementById("submissionCount");
+
+ list.innerHTML="";
+ count.textContent="Loading submissions...";
+
+ const {data,error}=await db
+  .from("exam_submissions")
+  .select("id,participant_name,team,answers,submitted_at,status")
+  .order("submitted_at",{ascending:false});
+
+ if(error){
+  count.textContent="Error: "+error.message;
+  return;
+ }
+
+ count.textContent="Total submissions: "+data.length;
+
+ if(data.length===0){
+  list.textContent="No examinations submitted yet.";
+  return;
+ }
+
+ data.forEach((exam,index)=>{
+  const card=document.createElement("div");
+  card.className="admin-item";
+
+  const heading=document.createElement("h3");
+  heading.textContent=(index+1)+". "+
+   (exam.participant_name||"Unknown participant");
+
+  const team=document.createElement("p");
+  team.textContent="Team: "+exam.team;
+
+  const date=document.createElement("p");
+  date.textContent="Submitted: "+
+   new Date(exam.submitted_at).toLocaleString();
+
+  const status=document.createElement("p");
+  status.textContent="Status: "+exam.status;
+
+  const answerTitle=document.createElement("h4");
+  answerTitle.textContent="Submitted answers";
+
+  const answerBox=document.createElement("pre");
+  answerBox.textContent=JSON.stringify(exam.answers,null,2);
+
+  card.append(heading,team,date,status,answerTitle,answerBox);
+  list.appendChild(card);
+ });
+}
+
+/* EXAMINATION */
+
 async function startExam(){
  try{
   stream=await navigator.mediaDevices.getUserMedia({
-   video:true,audio:false
+   video:true,
+   audio:false
   });
+
   document.getElementById("camera").srcObject=stream;
+
  }catch(e){
   alert("Camera permission is required. Allow camera access and try again.");
   return;
@@ -339,9 +468,11 @@ async function startExam(){
  interval=setInterval(updateTimer,1000);
 
  try{
-  await window.startFaceMonitoring();
+  if(window.startFaceMonitoring){
+   await window.startFaceMonitoring();
+  }
  }catch(e){
-  showWarning("Camera analysis could not start. Please continue with the camera preview.");
+  showWarning("Camera analysis could not start.");
  }
 }
 
@@ -349,8 +480,11 @@ function displayQuestion(){
  document.getElementById("progress").textContent=
   "Question "+(current+1)+" of "+questions.length;
 
- document.getElementById("question").textContent=questions[current][0];
- document.getElementById("options").innerHTML="";
+ document.getElementById("question").textContent=
+  questions[current][0];
+
+ const options=document.getElementById("options");
+ options.innerHTML="";
 
  questions[current][1].forEach((v,i)=>{
   const label=document.createElement("label");
@@ -364,7 +498,7 @@ function displayQuestion(){
   radio.onchange=()=>answers[current]=i;
 
   label.append(radio,document.createTextNode(v));
-  document.getElementById("options").appendChild(label);
+  options.appendChild(label);
  });
 }
 
@@ -391,11 +525,13 @@ function updateTimer(){
   String(Math.floor(time/60)).padStart(2,"0")+":"+
   String(time%60).padStart(2,"0");
 
- if(time<=0)submitExam();
+ if(time<=0){
+  submitExam();
+ }
 }
 
 function confirmSubmit(){
- if(confirm("Are you sure you want to submit?")){
+ if(confirm("Are you sure you want to submit your examination?")){
   submitExam();
  }
 }
@@ -403,35 +539,43 @@ function confirmSubmit(){
 async function submitExam(){
  if(!active)return;
 
- active=false;
  clearInterval(interval);
 
- if(stream){
-  stream.getTracks().forEach(t=>t.stop());
- }
-
- window.stopFaceMonitoring?.();
-
  try{
-  const {error}=await db.from("exam_submissions").insert({
-   participant_id:null,
-   team:participant.team,
-   answers:answers,
-   status:"submitted"
-  });
+  const {error}=await db
+   .from("exam_submissions")
+   .insert({
+    participant_id:null,
+    participant_name:participant.name,
+    team:participant.team,
+    answers:answers,
+    status:"submitted"
+   });
 
-  if(error)throw error;
+  if(error){
+   console.error(error);
+   alert("Submission failed: "+error.message);
+   return;
+  }
+
+  active=false;
+
+  if(stream){
+   stream.getTracks().forEach(t=>t.stop());
+   stream=null;
+  }
+
+  window.stopFaceMonitoring?.();
 
   document.getElementById("submitMessage").textContent=
-   "Your test submission was saved to Supabase.";
+   "Your examination was successfully submitted.";
+
+  show("submitted");
 
  }catch(e){
   console.error(e);
-  document.getElementById("submitMessage").textContent=
-   "Test finished, but Supabase could not save the submission. Check your key, internet and test policy.";
+  alert("Submission failed: "+e.message);
  }
-
- show("submitted");
 }
 
 function enterFullscreen(){
@@ -453,7 +597,7 @@ function showWarning(message){
 
  const w=document.createElement("div");
  w.className="warning";
- w.textContent="⚠ WARNING: "+message;
+ w.textContent="WARNING: "+message;
 
  document.getElementById("warningArea").prepend(w);
  log("Warning: "+message);
@@ -464,27 +608,23 @@ window.showExamWarning=showWarning;
 
 document.addEventListener("visibilitychange",()=>{
  if(document.hidden){
-  showWarning("You switched away from the examination tab. Please return to your exam.");
+  showWarning("You switched away from the examination tab.");
  }
 });
 
 document.addEventListener("fullscreenchange",()=>{
  if(!document.fullscreenElement){
-  showWarning("You exited fullscreen mode. Please return to fullscreen.");
+  showWarning("You exited fullscreen mode.");
  }
 });
 
 window.addEventListener("offline",()=>{
- showWarning("Internet connection lost. Your submission may not be saved.");
+ showWarning("Internet connection lost.");
 });
 
 window.addEventListener("online",()=>{
  if(active){
-  const d=document.createElement("div");
-  d.className="success";
-  d.textContent="Internet connection restored.";
-  document.getElementById("warningArea").prepend(d);
-  log("Internet connection restored");
+  log("Internet connection restored.");
  }
 });
 </script>
@@ -539,22 +679,26 @@ function getMeasurements(p){
 
  const head=(p[1].x-eyeMid)/eyeWidth;
 
- const leftWidth=Math.max(dist(33,133),0.001);
- const rightWidth=Math.max(dist(362,263),0.001);
+ let eyes=0;
 
- const leftEye=(p[468].x-p[33].x)/leftWidth;
- const rightEye=(p[473].x-p[362].x)/rightWidth;
+ if(p.length>473){
+  const leftWidth=Math.max(dist(33,133),0.001);
+  const rightWidth=Math.max(dist(362,263),0.001);
 
- return{
-  head:head,
-  eyes:(leftEye+rightEye)/2
- };
+  const leftEye=(p[468].x-p[33].x)/leftWidth;
+  const rightEye=(p[473].x-p[362].x)/rightWidth;
+
+  eyes=(leftEye+rightEye)/2;
+ }
+
+ return {head,eyes};
 }
 
 function cameraWarning(message){
  if(!window.isExamActive?.())return;
 
  const now=Date.now();
+
  if(now-lastWarning<15000)return;
 
  lastWarning=now;
@@ -577,22 +721,19 @@ function monitorFace(){
    if(!awaySince)awaySince=Date.now();
 
    if(Date.now()-awaySince>=5000){
-    cameraWarning(
-     "No face detected for 5 seconds. Please face the screen."
-    );
+    cameraWarning("No face detected for 5 seconds.");
     awaySince=Date.now();
    }
 
   }else if(faces.length>1){
    awaySince=null;
-   cameraWarning(
-    "More than one face detected in the camera view."
-   );
+   cameraWarning("More than one face detected.");
 
   }else{
    const m=getMeasurements(faces[0]);
 
    if(!baseline){
+    awaySince=null;
     calibration.push(m);
 
     if(calibration.length>=15){
@@ -610,12 +751,7 @@ function monitorFace(){
      if(!awaySince)awaySince=Date.now();
 
      if(Date.now()-awaySince>=5000){
-      cameraWarning(
-       headAway
-       ?"Your head appears turned away. Please face the screen."
-       :"Your eyes appear to be looking away. Please look towards the screen."
-      );
-
+      cameraWarning("Your face appears to be looking away.");
       awaySince=Date.now();
      }
     }else{
