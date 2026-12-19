@@ -502,113 +502,222 @@ window.addEventListener("online",()=>{if(active)log("Internet connection restore
 </script>
 
 <script type="module">
-import {FaceLandmarker,FilesetResolver}
- from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm";
+import {
+  FaceLandmarker,
+  FilesetResolver
+} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm";
 
-let faceLandmarker=null,monitoring=false,animationId=null;
-let baseline=null,calibration=[],lastFrameTime=-1,lastWarning=0;
-let movementSince=null;
-const video=document.getElementById("camera");
+let landmarker;
+let running = false;
+let frameId = null;
 
-// Sensitive experimental settings. Small changes can produce false warnings.
-const EYE_X_THRESHOLD=0.012;
-const EYE_Y_THRESHOLD=0.015;
-const HEAD_THRESHOLD=0.025;
-const HOLD_MS=100;
-const WARNING_GAP_MS=1500;
+let baseline = null;
+let calibration = [];
 
-async function setupFaceMonitoring(){
- if(!video.srcObject)return;
- const vision=await FilesetResolver.forVisionTasks(
-  "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
- );
- faceLandmarker=await FaceLandmarker.createFromOptions(vision,{
-  baseOptions:{modelAssetPath:
-   "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"},
-  runningMode:"VIDEO",numFaces:1
- });
- monitoring=true;calibration=[];baseline=null;movementSince=null;lastFrameTime=-1;
- monitorFace();
+let eyeStart = null;
+let headStart = null;
+let faceStart = null;
+let multipleStart = null;
+
+let eyeCounted = false;
+let headCounted = false;
+let faceCounted = false;
+let multipleCounted = false;
+
+let misconductCount = 0;
+
+const video = document.getElementById("camera");
+
+const EYE_TIME = 5000;
+const OTHER_TIME = 1000;
+
+function warning(message) {
+  misconductCount++;
+
+  // Connect this to your existing examination warning function.
+  if (typeof window.showWarning === "function") {
+    window.showWarning(message);
+  } else {
+    console.warn(message);
+  }
 }
 
-// Uses iris landmarks relative to the eye corners and eyelids.
-// The estimate is sensitive to camera angle, glasses, light and blinking.
-function eyePosition(p,iris,cornerA,cornerB,upper,lower){
- const width=Math.max(Math.hypot(
-  p[cornerA].x-p[cornerB].x,p[cornerA].y-p[cornerB].y),0.001);
- const height=Math.max(Math.abs(p[upper].y-p[lower].y),0.001);
- return {
-  x:Math.hypot(p[iris].x-p[cornerA].x,p[iris].y-p[cornerA].y)/width,
-  y:(p[iris].y-(p[upper].y+p[lower].y)/2)/height
- };
+function eyePosition(p, iris, a, b, upper, lower) {
+  const width = Math.max(
+    Math.hypot(p[a].x - p[b].x, p[a].y - p[b].y),
+    0.001
+  );
+
+  const height = Math.max(
+    Math.abs(p[upper].y - p[lower].y),
+    0.001
+  );
+
+  return {
+    x: (p[iris].x - (p[a].x + p[b].x) / 2) / width,
+    y: (p[iris].y - (p[upper].y + p[lower].y) / 2) / height
+  };
 }
-function getMeasurements(p){
- const left=eyePosition(p,468,33,133,159,145);
- const right=eyePosition(p,473,362,263,386,374);
- return {
-  leftX:left.x,leftY:left.y,rightX:right.x,rightY:right.y,
-  headX:p[1].x,headY:p[1].y
- };
+
+function measurements(p) {
+  const left = eyePosition(p, 468, 33, 133, 159, 145);
+  const right = eyePosition(p, 473, 362, 263, 386, 374);
+
+  const eyeX = (p[33].x + p[133].x + p[362].x + p[263].x) / 4;
+  const eyeY = (p[33].y + p[133].y + p[362].y + p[263].y) / 4;
+
+  const width = Math.max(Math.abs(p[263].x - p[33].x), 0.001);
+  const height = Math.max(Math.abs(p[152].y - eyeY), 0.001);
+
+  return {
+    leftX: left.x,
+    leftY: left.y,
+    rightX: right.x,
+    rightY: right.y,
+    headX: (p[1].x - eyeX) / width,
+    headY: (p[1].y - eyeY) / height
+  };
 }
-function warn(text){
- if(!window.isExamActive?.())return;
- const now=Date.now();
- if(now-lastWarning<WARNING_GAP_MS)return;
- lastWarning=now;window.showExamWarning?.(text);
+
+function average(values) {
+  const result = {};
+  for (const key of Object.keys(values[0])) {
+    result[key] =
+      values.reduce((sum, item) => sum + item[key], 0) / values.length;
+  }
+  return result;
 }
-function averageBaseline(){
- const keys=Object.keys(calibration[0]);const result={};
- for(const key of keys){
-  result[key]=calibration.reduce((sum,item)=>sum+item[key],0)/calibration.length;
- }
- return result;
+
+async function startFaceMonitoring() {
+  if (!video.srcObject) return;
+
+  const vision = await FilesetResolver.forVisionTasks(
+    "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+  );
+
+  landmarker = await FaceLandmarker.createFromOptions(vision, {
+    baseOptions: {
+      modelAssetPath:
+        "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"
+    },
+    runningMode: "VIDEO",
+    numFaces: 4
+  });
+
+  running = true;
+  baseline = null;
+  calibration = [];
+
+  misconductCount = 0;
+
+  eyeStart = headStart = faceStart = multipleStart = null;
+
+  eyeCounted = headCounted = faceCounted = multipleCounted = false;
+
+  monitor();
 }
-function monitorFace(){
- if(!monitoring||!window.isExamActive?.())return;
- if(video.readyState>=2&&video.currentTime!==lastFrameTime){
-  lastFrameTime=video.currentTime;
-  try{
-   const result=faceLandmarker.detectForVideo(video,performance.now());
-   const faces=result.faceLandmarks||[];
-   if(!faces.length){
-    if(movementSince===null)movementSince=Date.now();
-    if(Date.now()-movementSince>=HOLD_MS){
-     warn("Face not detected. Please face the camera.");
-     movementSince=Date.now();
-    }
-   }else{
-    const m=getMeasurements(faces[0]);
-    if(!baseline){
-     calibration.push(m);
-     if(calibration.length>=12)baseline=averageBaseline();
-    }else{
-     const eyeMovement=
-      Math.abs(m.leftX-baseline.leftX)>EYE_X_THRESHOLD||
-      Math.abs(m.leftY-baseline.leftY)>EYE_Y_THRESHOLD||
-      Math.abs(m.rightX-baseline.rightX)>EYE_X_THRESHOLD||
-      Math.abs(m.rightY-baseline.rightY)>EYE_Y_THRESHOLD;
-     const headMovement=
-      Math.abs(m.headX-baseline.headX)>HEAD_THRESHOLD||
-      Math.abs(m.headY-baseline.headY)>HEAD_THRESHOLD;
-     if(eyeMovement||headMovement){
-      if(movementSince===null)movementSince=Date.now();
-      if(Date.now()-movementSince>=HOLD_MS){
-       warn(eyeMovement?"Small eye/pupil movement detected.":"Head movement detected.");
-       movementSince=Date.now();
+
+function monitor() {
+  if (!running) return;
+
+  if (video.readyState >= 2) {
+    const result = landmarker.detectForVideo(video, performance.now());
+    const faces = result.faceLandmarks || [];
+    const now = Date.now();
+
+    // NO FACE: 1 second
+    if (faces.length === 0) {
+      faceStart ??= now;
+
+      if (now - faceStart >= OTHER_TIME && !faceCounted) {
+        warning("No face detected for 1 second.");
+        faceCounted = true;
       }
-     }else movementSince=null;
+    } else {
+      faceStart = null;
+      faceCounted = false;
     }
-   }
-  }catch(error){console.warn("Face analysis error:",error);}
- }
- animationId=requestAnimationFrame(monitorFace);
+
+    // MULTIPLE PEOPLE: 1 second
+    if (faces.length > 1) {
+      multipleStart ??= now;
+
+      if (now - multipleStart >= OTHER_TIME && !multipleCounted) {
+        warning("Multiple people detected.");
+        multipleCounted = true;
+      }
+    } else {
+      multipleStart = null;
+      multipleCounted = false;
+    }
+
+    if (faces.length > 0) {
+      const m = measurements(faces[0]);
+
+      // Calibrate using the participant's initial position.
+      if (!baseline) {
+        calibration.push(m);
+
+        if (calibration.length >= 30) {
+          baseline = average(calibration);
+        }
+      } else {
+        // EYES: 5 seconds
+        const eyesAway =
+          Math.abs(m.leftX - baseline.leftX) > 0.20 ||
+          Math.abs(m.leftY - baseline.leftY) > 0.20 ||
+          Math.abs(m.rightX - baseline.rightX) > 0.20 ||
+          Math.abs(m.rightY - baseline.rightY) > 0.20;
+
+        if (eyesAway) {
+          eyeStart ??= now;
+
+          if (now - eyeStart >= EYE_TIME && !eyeCounted) {
+            warning("Eyes looking away for 5 seconds.");
+            eyeCounted = true;
+          }
+        } else {
+          eyeStart = null;
+          eyeCounted = false;
+        }
+
+        // HEAD: 1 second
+        const headAway =
+          Math.abs(m.headX - baseline.headX) > 0.075 ||
+          Math.abs(m.headY - baseline.headY) > 0.075;
+
+        if (headAway) {
+          headStart ??= now;
+
+          if (now - headStart >= OTHER_TIME && !headCounted) {
+            warning("Head turned away for 1 second.");
+            headCounted = true;
+          }
+        } else {
+          headStart = null;
+          headCounted = false;
+        }
+      }
+    }
+  }
+
+  frameId = requestAnimationFrame(monitor);
 }
-window.startFaceMonitoring=setupFaceMonitoring;
-window.stopFaceMonitoring=()=>{
- monitoring=false;
- if(animationId){cancelAnimationFrame(animationId);animationId=null;}
- if(faceLandmarker){faceLandmarker.close();faceLandmarker=null;}
- baseline=null;calibration=[];movementSince=null;
+
+// Make the event count available to your submission code.
+window.getMisconductCount = () => misconductCount;
+
+window.startFaceMonitoring = startFaceMonitoring;
+
+window.stopFaceMonitoring = () => {
+  running = false;
+
+  if (frameId) cancelAnimationFrame(frameId);
+
+  if (landmarker) {
+    landmarker.close();
+    landmarker = null;
+  }
 };
 </script>
 
