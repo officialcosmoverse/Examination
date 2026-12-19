@@ -1,416 +1,326 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>COSMOVERSE | Online Examination</title>
+<title>COSMOVERSE Examination</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-body {
-    background: #ffffff;
-    color: #222;
-    min-height: 100vh;
-}
-
-header {
-    padding: 20px 8%;
-    border-bottom: 1px solid #eee;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo {
-    font-size: 22px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
-.logo span {
-    color: #777;
-}
-
-.container {
-    max-width: 650px;
-    margin: 65px auto;
-    padding: 25px;
-}
-
-h1 {
-    font-size: 30px;
-    margin-bottom: 12px;
-}
-
-p {
-    color: #666;
-    line-height: 1.6;
-}
-
-.card {
-    border: 1px solid #e5e5e5;
-    padding: 25px;
-    border-radius: 10px;
-    margin-top: 25px;
-}
-
-label {
-    display: block;
-    margin: 17px 0 8px;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-input {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 15px;
-}
-
-button {
-    padding: 13px 20px;
-    border: none;
-    border-radius: 6px;
-    background: #171717;
-    color: white;
-    cursor: pointer;
-    font-size: 14px;
-    margin-top: 20px;
-}
-
-button:hover {
-    background: #444;
-}
-
-.full {
-    width: 100%;
-}
-
-.hidden {
-    display: none;
-}
-
-.notice {
-    background: #f6f6f6;
-    padding: 13px;
-    border-radius: 6px;
-    margin-top: 15px;
-    font-size: 13px;
-    color: #555;
-}
-
-.exam-top {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 25px;
-}
-
-.timer {
-    font-weight: bold;
-    color: #b42318;
-}
-
-.option {
-    display: block;
-    padding: 13px;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    margin-top: 12px;
-    cursor: pointer;
-}
-
-.option input {
-    width: auto;
-    margin-right: 10px;
-}
-
-footer {
-    text-align: center;
-    padding: 25px;
-    border-top: 1px solid #eee;
-    color: #888;
-    font-size: 13px;
-    margin-top: 50px;
-}
-
-@media(max-width:600px) {
-    header {
-        padding: 18px;
-    }
-
-    .container {
-        margin: 30px auto;
-        padding: 18px;
-    }
-
-    h1 {
-        font-size: 25px;
-    }
-}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#fff;color:#222}
+header{padding:20px 8%;border-bottom:1px solid #eee;display:flex;justify-content:space-between}
+.logo{font-size:22px;font-weight:bold;letter-spacing:2px}
+.logo span{color:#777}
+.container{max-width:700px;margin:45px auto;padding:20px}
+h1{font-size:28px;margin-bottom:12px}
+p{color:#666;line-height:1.6}
+.card{border:1px solid #e5e5e5;padding:22px;border-radius:9px;margin-top:20px}
+label{display:block;margin:15px 0 8px;font-size:14px;font-weight:bold}
+input{width:100%;padding:12px;border:1px solid #ccc;border-radius:5px}
+button{padding:12px 18px;border:0;border-radius:5px;background:#171717;color:white;cursor:pointer;margin-top:15px}
+button:hover{background:#444}
+.full{width:100%}
+.hidden{display:none}
+.notice{background:#f5f5f5;padding:13px;border-radius:5px;margin-top:15px;font-size:13px;color:#555}
+.examtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.timer{color:#b42318;font-weight:bold}
+.option{display:block;padding:13px;border:1px solid #ddd;border-radius:6px;margin-top:12px;cursor:pointer}
+.option input{width:auto;margin-right:10px}
+.event{padding:10px;border-bottom:1px solid #eee;font-size:13px}
+.event small{display:block;color:#888;margin-top:4px}
+.status{font-size:13px;margin-top:10px}
+footer{text-align:center;padding:25px;color:#888;border-top:1px solid #eee;margin-top:45px}
+@media(max-width:600px){.container{margin:25px auto;padding:15px}header{padding:18px}}
 </style>
 </head>
 
 <body>
 
 <header>
-    <div class="logo">COSMO<span>VERSE</span></div>
-    <div style="font-size:13px;color:#777">
-        Online Examination
-    </div>
+<div class="logo">COSMO<span>VERSE</span></div>
+<div style="font-size:13px;color:#777">Online Examination</div>
 </header>
 
 <main class="container">
 
-<!-- LOGIN -->
 <section id="login">
-    <h1>Welcome to COSMOVERSE</h1>
-    <p>Question · Learn · Discover</p>
+<h1>Welcome to COSMOVERSE</h1>
+<p>Question · Learn · Discover</p>
 
-    <div class="card">
-        <h3>Participant Login</h3>
-        <p>Enter your registered name and unique examination code.</p>
+<div class="card">
+<h3>Participant Login</h3>
 
-        <label>Full Name</label>
-        <input id="name" type="text" placeholder="Enter your registered name">
+<label>Full Name</label>
+<input id="name" placeholder="Enter registered name">
 
-        <label>Unique COSMOVERSE Code</label>
-        <input id="code" type="password" placeholder="Enter your unique code">
+<label>Unique Examination Code</label>
+<input id="code" type="password" placeholder="Enter unique code">
 
-        <button class="full" onclick="login()">Login to Examination</button>
-
-        <div id="loginMessage" class="notice hidden"></div>
-    </div>
+<button class="full" onclick="login()">Login</button>
+<div id="loginMessage" class="notice hidden"></div>
+</div>
 </section>
 
-<!-- INSTRUCTIONS -->
 <section id="instructions" class="hidden">
-    <h1>Examination Instructions</h1>
-    <div class="card">
-        <p id="teamName"></p>
-        <br>
-        <p>1. Total questions: 30.</p>
-        <p>2. Examination duration: 30 minutes.</p>
-        <p>3. Each question has four options.</p>
-        <p>4. Select one answer for each question.</p>
-        <p>5. You can move between questions.</p>
-        <p>6. Your examination will be submitted automatically when time ends.</p>
-        <p>7. Do not refresh or close the examination window.</p>
+<h1>Examination Instructions</h1>
+<div class="card">
+<p id="teamName"></p>
+<br>
+<p>• 30 questions in the complete examination.</p>
+<p>• Duration: 30 minutes.</p>
+<p>• Select one answer per question.</p>
+<p>• Previous and Next navigation is available.</p>
+<p>• The examination submits automatically when time ends.</p>
 
-        <div class="notice">
-            Your examination activity may be logged for review.
-        </div>
+<div class="notice">
+Examination activity such as tab visibility, fullscreen changes and network status will be logged for administrative review. These events are not automatic proof of misconduct.
+</div>
 
-        <button class="full" onclick="startExam()">Start Examination</button>
-    </div>
+<button class="full" onclick="startExam()">Start Examination</button>
+</div>
 </section>
 
-<!-- EXAM -->
 <section id="exam" class="hidden">
 
-    <div class="exam-top">
-        <strong id="examTeam"></strong>
-        <span class="timer" id="timer">30:00</span>
-    </div>
+<div class="examtop">
+<strong id="examTeam"></strong>
+<span class="timer" id="timer">30:00</span>
+</div>
 
-    <div class="card">
-        <p id="progress">Question 1 of 30</p>
-        <br>
+<div class="card">
+<p id="progress">Question 1</p>
+<br>
+<h3 id="question"></h3>
+<div id="options"></div>
 
-        <h3 id="question"></h3>
+<div style="display:flex;justify-content:space-between;gap:10px">
+<button onclick="previousQuestion()">Previous</button>
+<button onclick="nextQuestion()">Next</button>
+</div>
 
-        <div id="options"></div>
+<button class="full" onclick="confirmSubmit()">Submit Examination</button>
+<button class="full" onclick="enterFullscreen()">Enter Fullscreen</button>
+</div>
 
-        <div style="display:flex;justify-content:space-between;gap:10px">
-            <button onclick="previousQuestion()">Previous</button>
-            <button onclick="nextQuestion()">Next</button>
-        </div>
+<div class="card">
+<h3>Proctoring Activity Log</h3>
+<p class="status" id="networkStatus">Network: Connected</p>
+<div class="notice">
+This is a demonstration log. Events are currently stored only in this browser session and are not sent to an administrator.
+</div>
+<div id="eventLog"></div>
+</div>
 
-        <button class="full" onclick="confirmSubmit()">Submit Examination</button>
-    </div>
 </section>
 
-<!-- SUBMITTED -->
 <section id="submitted" class="hidden">
-    <div class="card">
-        <h1>Examination Submitted</h1>
-        <p>Your responses have been submitted for review.</p>
-        <p>Your final result will be announced after administrative verification.</p>
-    </div>
+<div class="card">
+<h1>Examination Submitted</h1>
+<p>Your responses have been submitted for review.</p>
+<p>Your final result will be announced after administrative verification.</p>
+</div>
 </section>
 
 </main>
 
-<footer>
-    COSMOVERSE · Question · Learn · Discover
-</footer>
+<footer>COSMOVERSE · Question · Learn · Discover</footer>
 
 <script>
 
-// TEMPORARY DEMO LOGIN ONLY.
-// Replace this with secure Firebase verification
-// before using the real examination.
+// TEMPORARY DEMO LOGIN.
+// Replace with Firebase authentication before the real exam.
 
 const demoParticipant = {
-    name: "Md Eshaq Patni",
-    code: "hello 123",
-    team: "Team Black Hole"
+ name:"Md Eshaq Patni",
+ code:"hello 123",
+ team:"Team Black Hole"
 };
 
-// Example questions for testing.
-// Replace with questions loaded securely from Firebase.
-
 const questions = [
-    {
-        q: "What is the boundary around a black hole called?",
-        options: [
-            "Photon sphere",
-            "Event horizon",
-            "Accretion disc",
-            "Singularity"
-        ]
-    },
-    {
-        q: "Who developed the general theory of relativity?",
-        options: [
-            "Isaac Newton",
-            "Albert Einstein",
-            "Galileo Galilei",
-            "Stephen Hawking"
-        ]
-    }
+ {
+  q:"What is the boundary around a black hole called?",
+  options:["Photon sphere","Event horizon","Accretion disc","Singularity"]
+ },
+ {
+  q:"Who developed the general theory of relativity?",
+  options:["Isaac Newton","Albert Einstein","Galileo","Stephen Hawking"]
+ }
 ];
 
-// Add the remaining 28 questions for each team
-// through your examination question database.
+let participant=null;
+let current=0;
+let answers={};
+let time=1800;
+let interval=null;
+let events=[];
+let examActive=false;
 
-let current = 0;
-let answers = {};
-let time = 1800;
-let interval;
-
-let participant = null;
-
-function show(id) {
-    ["login","instructions","exam","submitted"].forEach(section => {
-        document.getElementById(section).classList.add("hidden");
-    });
-    document.getElementById(id).classList.remove("hidden");
+function show(id){
+ ["login","instructions","exam","submitted"].forEach(s=>{
+  document.getElementById(s).classList.add("hidden");
+ });
+ document.getElementById(id).classList.remove("hidden");
 }
 
-function login() {
-    const name = document.getElementById("name").value.trim();
-    const code = document.getElementById("code").value.trim();
-    const message = document.getElementById("loginMessage");
+function login(){
+ const name=document.getElementById("name").value.trim();
+ const code=document.getElementById("code").value.trim();
+ const msg=document.getElementById("loginMessage");
 
-    message.classList.remove("hidden");
+ msg.classList.remove("hidden");
 
-    if (
-        name.toLowerCase() === demoParticipant.name.toLowerCase()
-        && code === demoParticipant.code
-    ) {
-        participant = demoParticipant;
-        document.getElementById("teamName").innerText =
-            "Assigned examination: " + participant.team;
-        show("instructions");
-    } else {
-        message.innerText = "Invalid name or examination code.";
-    }
+ if(name.toLowerCase()===demoParticipant.name.toLowerCase() && code===demoParticipant.code){
+  participant=demoParticipant;
+  document.getElementById("teamName").innerText="Assigned team: "+participant.team;
+  show("instructions");
+ }else{
+  msg.innerText="Invalid name or examination code.";
+ }
 }
 
-function startExam() {
-    document.getElementById("examTeam").innerText = participant.team;
-    show("exam");
-    displayQuestion();
-    interval = setInterval(updateTimer, 1000);
+function logEvent(type){
+ if(!examActive)return;
+
+ const event={
+  type:type,
+  time:new Date().toLocaleString()
+ };
+
+ events.push(event);
+
+ const div=document.createElement("div");
+ div.className="event";
+ div.textContent=type;
+
+ const small=document.createElement("small");
+ small.textContent=event.time;
+ div.appendChild(small);
+
+ document.getElementById("eventLog").prepend(div);
+
+ // Real version: send this event to a protected Firebase function.
 }
 
-function displayQuestion() {
-    document.getElementById("progress").innerText =
-        "Question " + (current + 1) + " of " + questions.length;
-
-    document.getElementById("question").innerText =
-        questions[current].q;
-
-    let html = "";
-
-    questions[current].options.forEach((option, index) => {
-        html += `
-        <label class="option">
-            <input type="radio" name="answer"
-            value="${index}"
-            ${answers[current] === index ? "checked" : ""}
-            onchange="saveAnswer(${index})">
-            ${option}
-        </label>`;
-    });
-
-    document.getElementById("options").innerHTML = html;
+function startExam(){
+ examActive=true;
+ document.getElementById("examTeam").innerText=participant.team;
+ show("exam");
+ logEvent("Examination started");
+ displayQuestion();
+ interval=setInterval(updateTimer,1000);
 }
 
-function saveAnswer(index) {
-    answers[current] = index;
+function displayQuestion(){
+ document.getElementById("progress").innerText=
+ "Question "+(current+1)+" of "+questions.length;
+
+ document.getElementById("question").innerText=questions[current].q;
+
+ let html="";
+ questions[current].options.forEach((option,index)=>{
+  html+=`
+  <label class="option">
+  <input type="radio" name="answer" value="${index}"
+  ${answers[current]===index?"checked":""}
+  onchange="saveAnswer(${index})">
+  ${option}
+  </label>`;
+ });
+
+ document.getElementById("options").innerHTML=html;
 }
 
-function nextQuestion() {
-    if (current < questions.length - 1) {
-        current++;
-        displayQuestion();
-    }
+function saveAnswer(index){
+ answers[current]=index;
 }
 
-function previousQuestion() {
-    if (current > 0) {
-        current--;
-        displayQuestion();
-    }
+function nextQuestion(){
+ if(current<questions.length-1){
+  current++;
+  displayQuestion();
+ }
 }
 
-function updateTimer() {
-    time--;
-
-    let minutes = Math.floor(time / 60);
-    let seconds = time % 60;
-
-    document.getElementById("timer").innerText =
-        String(minutes).padStart(2,"0") + ":" +
-        String(seconds).padStart(2,"0");
-
-    if (time <= 0) {
-        submitExam();
-    }
+function previousQuestion(){
+ if(current>0){
+  current--;
+  displayQuestion();
+ }
 }
 
-function confirmSubmit() {
-    if (confirm("Are you sure you want to submit your examination?")) {
-        submitExam();
-    }
+function updateTimer(){
+ time--;
+
+ let minutes=Math.floor(time/60);
+ let seconds=time%60;
+
+ document.getElementById("timer").innerText=
+ String(minutes).padStart(2,"0")+":"+
+ String(seconds).padStart(2,"0");
+
+ if(time<=0){
+  logEvent("Timer expired - automatic submission");
+  submitExam();
+ }
 }
 
-function submitExam() {
-    clearInterval(interval);
-
-    // Demo only: answers are not securely stored.
-    // Connect a Firebase submission function here.
-
-    console.log("Demo submission:", answers);
-
-    show("submitted");
+function confirmSubmit(){
+ if(confirm("Are you sure you want to submit?")){
+  submitExam();
+ }
 }
+
+function submitExam(){
+ if(!examActive)return;
+
+ logEvent("Examination submitted");
+ examActive=false;
+ clearInterval(interval);
+
+ // Demo only. Secure Firebase submission is not connected.
+ console.log("Demo events:",events);
+ console.log("Demo answers:",answers);
+
+ show("submitted");
+}
+
+function enterFullscreen(){
+ if(document.documentElement.requestFullscreen){
+  document.documentElement.requestFullscreen()
+  .catch(()=>logEvent("Fullscreen request was not allowed"));
+ }
+}
+
+// PROCTORING EVENT DETECTION
+
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden){
+  logEvent("Examination page became hidden");
+ }else{
+  logEvent("Examination page became visible");
+ }
+});
+
+document.addEventListener("fullscreenchange",()=>{
+ if(!document.fullscreenElement){
+  logEvent("Fullscreen exited");
+ }else{
+  logEvent("Fullscreen entered");
+ }
+});
+
+window.addEventListener("offline",()=>{
+ document.getElementById("networkStatus").innerText="Network: Disconnected";
+ logEvent("Internet connection lost");
+});
+
+window.addEventListener("online",()=>{
+ document.getElementById("networkStatus").innerText="Network: Connected";
+ logEvent("Internet connection restored");
+});
 
 </script>
-
 </body>
 </html>
 ```
-
