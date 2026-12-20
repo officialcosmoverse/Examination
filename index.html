@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -151,9 +150,6 @@ let databaseError="";
 
 try{
   if(!window.supabase) throw new Error("Supabase library did not load.");
-  if(!SUPABASE_KEY || SUPABASE_KEY==="PASTE_YOUR_PUBLISHABLE_KEY_HERE"){
-    throw new Error("Add your Supabase publishable key in the HTML first.");
-  }
   db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
   databaseReady=true;
 }catch(error){
@@ -192,227 +188,632 @@ const participants = {
   "G-773T": {name:"Akshaya",team:"Team Galaxy"}
 };
 
-const banks={
-"Team Black Hole":[
-["What is the boundary around a black hole?",["Event horizon","Photosphere","Orbit","Core"],0],
-["Who developed general relativity?",["Newton","Einstein","Galileo","Kepler"],1],
-["What is an accretion disc?",["Gas and dust orbiting an object","A planet","A star","A telescope"],0],
-["Can light escape from inside the event horizon?",["Yes","No","Sometimes","Only at night"],1],
-["What can form a stellar black hole?",["A massive star","A small planet","A comet","A moon"],0],
-["What is a neutron star?",["A dense stellar remnant","A galaxy","A planet","A nebula"],0],
-["What is Hawking radiation?",["Theoretical black-hole radiation","Sunlight","Radio waves from Earth","Cosmic dust"],0],
-["What does Schwarzschild radius describe?",["Event horizon scale","Star temperature","Galaxy size","Planet orbit"],0],
-["What is a binary black hole?",["Two orbiting black holes","A black hole and a planet","Two galaxies","A star pair"],0],
-["What detects gravitational waves?",["LIGO","Hubble","Chandra only","GPS"],0],
-["What is spaghettification?",["Tidal stretching","Star formation","Galaxy rotation","Light bending"],0],
-["What is the photon sphere?",["Region of unstable circular light orbits","A planet","A nebula","A star"],0],
-["What is a supermassive black hole found in?",["Many galaxy centres","Every planet","Every moon","Every comet"],0],
-["What is the Milky Way's central black hole called?",["Sagittarius A*","Betelgeuse","Vega","Polaris"],0],
-["What is an event horizon?",["Boundary beyond which escape is impossible","A star surface","A galaxy edge","An asteroid belt"],0],
-["What is a black hole merger?",["Two black holes combining","A star exploding","A planet forming","A galaxy disappearing"],0],
-["What does accretion mean?",["Matter gathering onto an object","Matter freezing","A star cooling","A planet rotating"],0],
-["What is a quasar powered by?",["Matter around a supermassive black hole","A small moon","A comet","Earth's core"],0],
-["Can black holes have spin?",["Yes","No","Only tiny ones","Unknown by definition"],0],
-["What is gravitational lensing?",["Bending of light by gravity","Sound bending","Magnetic reflection","Cloud formation"],0],
-["What is the main component of an accretion disc?",["Hot gas and plasma","Ice only","Solid rock","Liquid water"],0],
-["What is a stellar remnant?",["Leftover object after stellar evolution","A new planet","A comet tail","A galaxy arm"],0],
-["What is the Schwarzschild solution associated with?",["Non-rotating black hole","Rotating planet","White dwarf","Nebula"],0],
-["What is a black hole shadow?",["Dark region seen against surrounding emission","A planet's shadow","An eclipse","A dust cloud"],0],
-["Which telescope array imaged a black hole shadow?",["Event Horizon Telescope","Hubble","Kepler","TESS"],0],
-["What is a tidal disruption event?",["A star torn by strong gravity","A meteor shower","A planet transit","A solar flare"],0],
-["What is the accretion process?",["Matter falling onto an object","Matter leaving a galaxy","A planet cooling","Light production"],0],
-["What surrounds many active black holes?",["Accretion disc","Ocean","Ice sheet","Planetary ring"],0],
-["What is a gravitational singularity in classical theory?",["A region where equations break down","A planet","A star cluster","A comet"],0],
-["What carries gravitational waves?",["Changes in spacetime curvature","Sound waves","Ocean waves","Light alone"],0]
+const banks = {"Team Planetary Science": [
+{q:"Why do planets orbit the Sun?",options:["Because of the Sun's gravity","Because of solar wind","Because planets produce light","Because of Earth's rotation"],answer:0},
+{q:"What mainly determines whether a planet is rocky or gaseous?",options:["Its colour","Its distance from Earth","Its formation conditions and available materials","Its number of moons"],answer:2},
+{q:"Which planet has the largest volcano known in the Solar System?",options:["Earth","Mars","Venus","Jupiter"],answer:1},
+{q:"What is the main reason Earth has seasons?",options:["Earth's changing distance from the Sun","Changes in the Sun's brightness","Earth's axial tilt","The Moon's gravity"],answer:2},
+{q:"Which planet has the shortest year?",options:["Mercury","Venus","Earth","Mars"],answer:0},
+{q:"What is a planetary atmosphere?",options:["The planet's solid surface","A layer of gases surrounding a planet","The planet's core","A system of rings"],answer:1},
+{q:"Which planet is famous for its prominent ring system?",options:["Mars","Mercury","Saturn","Venus"],answer:2},
+{q:"What is a dwarf planet?",options:["A planet with no gravity","A small moon","An object that orbits another planet","An object orbiting the Sun that has not cleared its orbital neighbourhood"],answer:3},
+{q:"Which planet is known for its Great Red Spot?",options:["Jupiter","Neptune","Earth","Uranus"],answer:0},
+{q:"What causes the phases of the Moon?",options:["Earth's shadow always covers part of it","The Moon's changing position relative to Earth and the Sun","Clouds covering the Moon","The Moon changing shape"],answer:1},
+{q:"Which planet rotates on its side compared with most planets?",options:["Mars","Uranus","Mercury","Jupiter"],answer:1},
+{q:"What is the asteroid belt mainly located between?",options:["Earth and Mars","Jupiter and Saturn","Mars and Jupiter","Uranus and Neptune"],answer:2},
+{q:"Which planet has the highest average surface temperature?",options:["Mercury","Mars","Jupiter","Venus"],answer:3},
+{q:"What is a transit in planetary astronomy?",options:["A planet passing in front of a star from our viewpoint","A planet changing its orbit suddenly","A moon entering a planet's atmosphere","A planet becoming a star"],answer:0},
+{q:"What is the Roche limit?",options:["The distance where sunlight disappears","The boundary of the Solar System","A distance within which tidal forces can break apart an orbiting body","The outer edge of a planet's atmosphere"],answer:2},
+{q:"Which planet has the strongest winds measured in the Solar System?",options:["Earth","Neptune","Mars","Venus"],answer:1},
+{q:"What is an exoplanet?",options:["A planet outside our Solar System","A moon outside our Solar System","A comet near the Sun","A planet without an atmosphere"],answer:0},
+{q:"Which method detects exoplanets by measuring a star's slight dimming?",options:["Radio imaging","Gravitational lensing only","Transit method","Direct sampling"],answer:2},
+{q:"What is the main source of energy inside the Sun?",options:["Chemical burning","Nuclear fusion","Nuclear fission","Electricity"],answer:1},
+{q:"What is planetary differentiation?",options:["A planet losing all its moons","A planet changing its orbit","A planet becoming brighter","Dense materials sinking and lighter materials rising inside a planet"],answer:3},
+{q:"Which planet has the largest diameter?",options:["Saturn","Neptune","Jupiter","Earth"],answer:2},
+{q:"What is the heliosphere?",options:["The region influenced by the solar wind","The centre of the Sun","The asteroid belt","The surface of the Sun"],answer:0},
+{q:"What is a conjunction in astronomy?",options:["A planet exploding","Two celestial objects appearing close together in the sky","A star becoming a planet","A moon disappearing permanently"],answer:1},
+{q:"Which planet has a moon called Titan?",options:["Mars","Jupiter","Saturn","Neptune"],answer:2},
+{q:"What is the main reason Mercury has extreme temperature changes?",options:["It has many oceans","It has a very thick atmosphere","It is the largest planet","It has almost no atmosphere to retain and distribute heat"],answer:3},
+{q:"What is a planetary magnetic field often generated by?",options:["Moving electrically conducting material inside the planet","Cloud movement","Reflected sunlight","The planet's rings"],answer:0},
+{q:"Which planet is farthest from the Sun among the eight recognised planets?",options:["Uranus","Neptune","Saturn","Jupiter"],answer:1},
+{q:"What is the Kuiper Belt?",options:["A region of stars near the Sun","A layer inside Jupiter","A region beyond Neptune containing icy bodies","A ring around Earth"],answer:2},
+{q:"Why do scientists study planetary craters?",options:["To measure a planet's colour","To find its exact age from one crater","To determine its daily weather","To understand impacts and the history of its surface"],answer:3},
+{q:"What is the main difference between a planet and a moon?",options:["A planet orbits a star, while a moon orbits a planet or other body","A moon is always smaller than every planet","A planet produces its own light","A moon cannot have an atmosphere"],answer:0}
 ],
 
-"Team Galaxy":[
-["What galaxy contains our Solar System?",["Milky Way","Andromeda","Whirlpool","Sombrero"],0],
-["What type of galaxy is the Milky Way?",["Barred spiral","Elliptical","Irregular","Ring"],0],
-["What is a light-year?",["Distance","Time","Mass","Temperature"],0],
-["What is a nebula?",["Cloud of gas and dust","Planet","Moon","Black hole"],0],
-["Which galaxy is approaching the Milky Way?",["Andromeda","Sombrero","Whirlpool","Cartwheel"],0],
-["What holds galaxies together?",["Gravity","Sound","Wind","Friction"],0],
-["What is a galaxy cluster?",["Group of galaxies","A star","A planet group","A nebula"],0],
-["What is a galaxy's central bulge?",["Dense central region","Outer ring","Planetary disc","Comet cloud"],0],
-["What is dark matter?",["Matter inferred through gravity","Visible gas","A type of light","A planet"],0],
-["What is a spiral arm?",["Curved region of stars and gas","A planet orbit","A comet tail","A black hole"],0],
-["What is redshift?",["Light shifted to longer wavelengths","Light becoming brighter","Sound changing","A star cooling"],0],
-["What is a dwarf galaxy?",["A small galaxy","A small star","A planet","A moon"],0],
-["What is the nearest large galaxy to ours?",["Andromeda","Triangulum","Whirlpool","M87"],0],
-["What is an elliptical galaxy?",["Rounded or elongated galaxy","Flat disc only","A ring planet","A nebula"],0],
-["What is intergalactic space?",["Space between galaxies","Inside a star","A planet's core","A galaxy arm"],0],
-["What is a galaxy merger?",["Two galaxies combining","Two planets colliding","A star exploding","A moon forming"],0],
-["What is the galactic halo?",["Extended region around a galaxy","A planet atmosphere","A star surface","A comet"],0],
-["What is a globular cluster?",["Dense spherical star group","A planet group","A gas cloud","A galaxy"],0],
-["What is a supercluster?",["Large collection of galaxy clusters","A star","A moon","A nebula"],0],
-["What is the Hubble sequence?",["Galaxy classification system","Planet scale","Star temperature chart","Distance unit"],0],
-["What is a barred spiral galaxy?",["Spiral galaxy with central bar","A ring nebula","An elliptical galaxy","A dwarf planet"],0],
-["What is galactic rotation?",["Stars orbiting a galaxy centre","Planets orbiting Earth","A star spinning only","A galaxy moving apart"],0],
-["What is a starburst galaxy?",["Galaxy with intense star formation","Galaxy without stars","A dead planet","A black hole"],0],
-["What is a quasar?",["Bright active galactic nucleus","A planet","A moon","A comet"],0],
-["What is cosmic web?",["Large-scale network of matter","A star system","A planetary ring","A nebula"],0],
-["What is a galaxy's nucleus?",["Central region","Outer edge","A planet","A moon"],0],
-["What is the Local Group?",["Our nearby galaxy group","A star cluster","A solar system","A nebula"],0],
-["What is a lenticular galaxy?",["Disc galaxy with little spiral structure","A comet","A star","A planet"],0],
-["What does galactic redshift help measure?",["Cosmic motion and expansion","Planet mass","Star age alone","Moon size"],0],
-["What is M87 famous for?",["Its supermassive black hole image","Being a planet","A nearby moon","A comet"],0]
+"Team Space Explorers": [
+{q:"What is the closest star to Earth?",options:["Sirius","The Sun","Proxima Centauri","Betelgeuse"],answer:1},
+{q:"What force keeps astronauts and spacecraft in orbit around Earth?",options:["Magnetism","Air pressure","Gravity","Friction"],answer:2},
+{q:"Why do astronauts appear weightless in orbit?",options:["There is no gravity in space","They and their spacecraft are in continuous free fall","Their mass becomes zero","Earth stops attracting them"],answer:1},
+{q:"What is the International Space Station?",options:["A space telescope","A robotic spacecraft","A lunar base","A crewed laboratory orbiting Earth"],answer:3},
+{q:"What does a rocket need to push against to move in space?",options:["It does not need an external surface; it expels propellant","The air around it","Earth's magnetic field","Clouds"],answer:0},
+{q:"What is a light-year?",options:["A unit of time","The distance light travels in one year","The age of a star","The speed of a rocket"],answer:1},
+{q:"Which instrument is used to observe distant objects in space?",options:["Microscope","Barometer","Telescope","Thermometer"],answer:2},
+{q:"What is the purpose of a spacesuit?",options:["To make astronauts fly","To increase their strength","To protect them from sunlight only","To provide pressure, oxygen, and thermal protection"],answer:3},
+{q:"What does a satellite do?",options:["Orbits a planet or another celestial body","Always travels beyond the Solar System","Produces its own sunlight","Must carry astronauts"],answer:0},
+{q:"What is the main purpose of a heat shield on a spacecraft returning to Earth?",options:["To increase speed","To protect it from intense heating during atmospheric entry","To produce oxygen","To communicate with satellites"],answer:1},
+{q:"Which organisation operates the James Webb Space Telescope with international partners?",options:["ISRO alone","ESA alone","NASA, ESA and CSA","JAXA alone"],answer:2},
+{q:"What is a rover designed to do?",options:["Orbit a star","Carry people between planets","Observe Earth from orbit","Move across the surface of another world"],answer:3},
+{q:"What is telemetry in space missions?",options:["The transmission of spacecraft data to operators","A type of rocket fuel","A method of astronaut training","A planet's rotation"],answer:0},
+{q:"Why are launch windows important?",options:["They determine the colour of a rocket","They help align a mission's trajectory with the target","They stop gravity","They make spacecraft invisible"],answer:1},
+{q:"What is a space probe?",options:["A type of star","A human space station","An uncrewed spacecraft sent to study space objects","A telescope on Earth"],answer:2},
+{q:"What does an orbit describe?",options:["A planet's colour","A star's temperature","A spacecraft's fuel level","The path of one object around another due to gravity"],answer:3},
+{q:"What is the purpose of a communication antenna on a spacecraft?",options:["To send and receive signals","To produce gravity","To generate drinking water","To control the Sun"],answer:0},
+{q:"Which Indian organisation is responsible for India's space programme?",options:["DRDO","ISRO","BIS","CSIR"],answer:1},
+{q:"What is remote sensing?",options:["Touching a distant planet","Collecting samples by hand","Gathering information about an object without direct contact","Measuring only sound"],answer:2},
+{q:"Why do spacecraft use solar panels?",options:["To create oxygen directly","To produce rocket fuel","To block radio waves","To convert sunlight into electrical energy"],answer:3},
+{q:"What is the purpose of a launch vehicle?",options:["To carry payloads into space","To study ocean currents","To generate stars","To measure earthquakes"],answer:0},
+{q:"What is a payload in a space mission?",options:["The launch tower","The useful equipment or cargo carried by a vehicle","The rocket's paint","The launch countdown"],answer:1},
+{q:"What does the term microgravity refer to?",options:["The complete absence of gravity","Very strong gravity","A condition in which apparent weight is very small","A planet with no mass"],answer:2},
+{q:"Why are many space telescopes placed above Earth's atmosphere?",options:["To make them heavier","To keep them closer to the Sun","To avoid all gravity","To observe wavelengths blocked or distorted by the atmosphere"],answer:3},
+{q:"What is an astronaut?",options:["A person trained to travel and work in space","A person who studies rocks only","A machine that explores Mars","A type of satellite"],answer:0},
+{q:"What is the main purpose of a mission control centre?",options:["To manufacture planets","To monitor and manage a space mission","To launch stars","To control Earth's weather"],answer:1},
+{q:"What is an asteroid?",options:["A cloud of gas","A type of galaxy","A small rocky body orbiting the Sun","A star that has exploded"],answer:2},
+{q:"What is the purpose of a parachute on some returning spacecraft?",options:["To increase orbital speed","To generate electricity","To protect the spacecraft from radiation","To slow its descent for landing"],answer:3},
+{q:"What does an astronomical spectrograph help scientists study?",options:["The light from objects, including clues about their composition and motion","The sound of planets","The weight of astronauts","The shape of rocket engines"],answer:0},
+{q:"Why do scientists send robotic missions before some crewed missions?",options:["Robots can replace all future astronauts","They can gather information and test technologies with less risk to people","Robots do not need electricity","They can travel faster than light"],answer:1}
 ],
 
-"Team Space Explorers":[
-["What was the first artificial satellite?",["Sputnik 1","Voyager 1","Apollo 11","Hubble"],0],
-["Which organisation runs India's space programme?",["ISRO","NASA","ESA","JAXA"],0],
-["What does a rocket carry into space?",["Payload","Ocean","Soil only","Air only"],0],
-["What is an astronaut?",["Space traveller","A satellite","A telescope","A planet"],0],
-["Which mission first landed humans on the Moon?",["Apollo 11","Apollo 8","Gemini 4","Artemis I"],0],
-["What does a rover explore?",["Planetary surface","Sun's core","A galaxy","A black hole"],0],
-["What is a space station?",["Habitable orbital laboratory","A rocket engine","A telescope lens","A planet"],0],
-["What is orbit?",["Path around an object","A star's surface","A moon's atmosphere","A rocket fuel"],0],
-["What is escape velocity?",["Speed needed to escape gravity","Speed of sound","Earth's rotation","Light intensity"],0],
-["What is a launch vehicle?",["Rocket that carries payload","A satellite","A rover","A space suit"],0],
-["What does ISRO stand for?",["Indian Space Research Organisation","International Space Rocket Office","Indian Satellite Research Office","Institute of Space Radio"],0],
-["What was India's first lunar mission?",["Chandrayaan-1","Mangalyaan","Aditya-L1","Gaganyaan"],0],
-["What is a space probe?",["Uncrewed exploration spacecraft","A planet","A star","A telescope on Earth"],0],
-["What is a spacewalk?",["Activity outside spacecraft","Walking on Earth","A rocket launch","A satellite orbit"],0],
-["What is microgravity?",["Very weak apparent gravity environment","No mass","High pressure","Strong wind"],0],
-["What is a satellite?",["Object orbiting another body","A star","A comet","A galaxy"],0],
-["What is a heat shield?",["Protects spacecraft from heating","Stores fuel","Makes oxygen","Measures distance"],0],
-["What is a mission payload?",["Equipment or cargo carried","Rocket smoke","Launch tower","Astronaut food only"],0],
-["What is docking?",["Joining spacecraft in orbit","Landing on a planet","Launching a rocket","Leaving a galaxy"],0],
-["What does a telescope collect?",["Light or other radiation","Soil","Oxygen","Sound only"],0],
-["What is a lunar lander?",["Craft designed to land on Moon","A star","A satellite dish","A rover on Mars"],0],
-["What is a space suit used for?",["Protecting astronauts","Propelling planets","Measuring stars","Launching rockets"],0],
-["What is a re-entry?",["Return into an atmosphere","Leaving a galaxy","Orbit insertion","Star formation"],0],
-["What is a solar panel used for?",["Generating electricity","Making oxygen","Cooling planets","Measuring mass"],0],
-["What is a mission control centre?",["Place monitoring space missions","A launch vehicle","A satellite","A space suit"],0],
-["What is a CubeSat?",["Small standardised satellite","A planet","A rocket engine","A telescope mirror"],0],
-["What is a flyby?",["Passing near a celestial body","Landing on a star","Orbiting Earth forever","A rocket launch"],0],
-["What is a space telescope?",["Telescope operating in space","A ground observatory","A satellite phone","A rocket"],0],
-["What is Gaganyaan?",["India's human spaceflight programme","A Mars rover","A lunar telescope","A weather satellite"],0],
-["What is a mission trajectory?",["Planned path through space","A planet's colour","A star's temperature","A rocket's name"],0]
+"Team Black Hole": [
+{q:"What is a black hole?",options:["A region where gravity is so strong that nothing, not even light, can escape from within its event horizon","An empty hole in space","A dark planet","A cloud that blocks starlight"],answer:0},
+{q:"What is the event horizon?",options:["The centre of a galaxy","The boundary beyond which escape is impossible","The surface of a star","The edge of the Solar System"],answer:1},
+{q:"Who developed the general theory of relativity, which predicts black holes?",options:["Isaac Newton","Galileo Galilei","Albert Einstein","Niels Bohr"],answer:2},
+{q:"What is the singularity in the simplest classical description of a black hole?",options:["Its outer atmosphere","A ring of planets","Its magnetic field","A region where classical theory predicts density and curvature become extreme"],answer:3},
+{q:"How can astronomers detect a black hole that emits no light directly?",options:["By observing its effects on nearby matter and light","By listening for sound","By seeing its solid surface","By measuring its colour"],answer:0},
+{q:"What happens to light near a black hole?",options:["It becomes sound","Its path can be strongly bent by gravity","It loses all energy instantly","It turns into matter"],answer:1},
+{q:"What is an accretion disk?",options:["A black hole's solid surface","A group of orbiting planets","Hot matter orbiting and falling toward a compact object","A cloud outside the galaxy"],answer:2},
+{q:"What is a supermassive black hole?",options:["A black hole smaller than an atom","A black hole made of dark matter only","A black hole with no gravity","A black hole with millions or billions of solar masses"],answer:3},
+{q:"Where are supermassive black holes commonly found?",options:["At the centres of many galaxies","Inside every planet","At the centre of every star","Only between galaxies"],answer:0},
+{q:"What is Hawking radiation?",options:["Light reflected from a black hole's surface","A theoretical quantum effect by which black holes can emit radiation","Radiation from nearby stars only","A type of radio signal sent by astronauts"],answer:1},
+{q:"Can a black hole pull in objects from unlimited distances?",options:["Yes, everything in the universe","Only stars","No; its gravity decreases with distance like that of other objects of the same mass","Yes, but only at night"],answer:2},
+{q:"What is spaghettification?",options:["A black hole producing jets","A star forming near a black hole","A type of galaxy collision","Stretching caused by differences in gravitational pull across an object"],answer:3},
+{q:"What does the term Schwarzschild radius describe?",options:["The radius of the event horizon for a non-rotating, uncharged black hole","The distance to the nearest star","The size of the Milky Way","The radius of Earth's orbit"],answer:0},
+{q:"What are relativistic jets?",options:["Streams of water from planets","Powerful outflows of particles moving at high speeds near some black holes","Rings made of ice","Signals from radio stations"],answer:1},
+{q:"What is a stellar-mass black hole usually formed from?",options:["A small asteroid","A planet's atmosphere","The collapse of the core of a massive star","A collision between two moons"],answer:2},
+{q:"What does the Event Horizon Telescope observe?",options:["The inside of Earth's core","The surface of the Sun","Individual atoms","Radio emission around the immediate surroundings of black holes"],answer:3},
+{q:"What was significant about the first image of a black hole released in 2019?",options:["It showed the shadow of the black hole in galaxy M87","It showed a black hole's solid surface","It proved that all black holes are identical","It showed the centre of the Sun"],answer:0},
+{q:"What is a binary black hole system?",options:["A black hole with two event horizons","Two black holes orbiting one another","A black hole orbiting Earth","A black hole with two galaxies inside"],answer:1},
+{q:"What are gravitational waves?",options:["Ordinary sound waves in space","Waves made by sunlight","Ripples in spacetime produced by accelerating masses","Waves in Earth's oceans"],answer:2},
+{q:"What can happen when two black holes merge?",options:["They become planets","They stop having gravity","They create a new galaxy instantly","They form a larger black hole and release gravitational waves"],answer:3},
+{q:"Why does time appear to pass differently near a black hole?",options:["Strong gravity causes gravitational time dilation","The black hole changes the calendar","Light stops existing","Time becomes a physical object"],answer:0},
+{q:"What is the ergosphere of a rotating black hole?",options:["Its solid core","A region outside the event horizon where spacetime is dragged around","A ring of asteroids","The region where gravity is zero"],answer:1},
+{q:"What does the term black hole shadow mean?",options:["A shadow cast on a planet","A dark patch caused by an eclipse","A dark central region in the observed emission around a black hole","A black hole's physical surface"],answer:2},
+{q:"What is frame dragging?",options:["A spacecraft carrying a frame","A telescope moving through space","A star pulling a planet","The twisting of spacetime caused by a rotating massive object"],answer:3},
+{q:"Can matter cross the event horizon and later send a signal back outside?",options:["No, not according to classical general relativity","Yes, if it moves quickly enough","Yes, using radio waves","Only during an eclipse"],answer:0},
+{q:"What is the main difference between a black hole and a neutron star?",options:["A neutron star has no gravity","A neutron star has a material surface, while a black hole has an event horizon","A black hole is always smaller","A neutron star cannot emit light"],answer:1},
+{q:"What is a tidal disruption event?",options:["A planet changing seasons","A galaxy becoming brighter","A star being torn apart by strong tidal forces near a massive object","A comet melting near Earth"],answer:2},
+{q:"What is the main role of X-ray observations in studying some black holes?",options:["To see their solid surfaces","To measure their colour directly","To detect sound waves","To study extremely hot matter near them"],answer:3},
+{q:"What does the mass of a black hole determine, along with its spin and charge?",options:["Important properties of its spacetime geometry","The colour of nearby planets","The number of stars in every galaxy","The age of the universe"],answer:0},
+{q:"Why are black holes important in modern astrophysics?",options:["They prove that planets are alive","They help test gravity, high-energy physics, and galaxy evolution","They produce all the light in the universe","They are the source of all cosmic rays"],answer:1}
 ],
 
-"Team Planetary Science":[
-["Which planet is called the Red Planet?",["Mars","Venus","Jupiter","Mercury"],0],
-["Which is the largest planet?",["Jupiter","Earth","Mars","Neptune"],0],
-["Which planet has prominent rings?",["Saturn","Mercury","Venus","Mars"],0],
-["What is a natural satellite?",["Moon","Comet","Star","Galaxy"],0],
-["Which planet is closest to the Sun?",["Mercury","Venus","Earth","Mars"],0],
-["What is an atmosphere?",["Layer of gases","Rocky core","Ocean floor","Orbit"],0],
-["Which planet is hottest on average?",["Venus","Mercury","Mars","Neptune"],0],
-["What is an exoplanet?",["Planet outside our Solar System","A moon","A comet","A star"],0],
-["What is a terrestrial planet?",["Rocky planet","Gas giant","Star","Comet"],0],
-["What is a gas giant?",["Large planet mainly of gas","Small rocky moon","Star","Asteroid"],0],
-["Which planet rotates on its side?",["Uranus","Earth","Mars","Mercury"],0],
-["What is a planetary orbit?",["Path around a star","Planet's surface","A moon crater","A star cluster"],0],
-["What is a dwarf planet?",["Object orbiting Sun that has not cleared its orbit","A moon","A comet tail","A star"],0],
-["What is an asteroid?",["Small rocky body orbiting Sun","A star","A galaxy","A cloud"],0],
-["What is a comet mainly made of?",["Ice, dust and rock","Iron only","Liquid water only","Gas only"],0],
-["What is a meteorite?",["Space rock reaching ground","Rock in space","Light streak","Planet"],0],
-["What is a planetary transit?",["Object passing across star's face","A planet exploding","A moon forming","A star dying"],0],
-["What is a greenhouse effect?",["Atmospheric warming by trapped heat","Planet rotation","Ocean tide","Magnetic field"],0],
-["What is a planetary core?",["Deep central region","Outer atmosphere","Moon orbit","Ring"],0],
-["What is a crater?",["Impact depression","Mountain range only","Atmosphere","Ocean"],0],
-["What is a planetary magnetic field?",["Magnetic influence around planet","A cloud","A ring","A crater"],0],
-["What is a habitable zone?",["Region where liquid water may exist","A star's core","A galaxy arm","A comet belt"],0],
-["What is retrograde rotation?",["Rotation opposite usual direction","Faster orbit","No gravity","Planet melting"],0],
-["Which planet has the Great Red Spot?",["Jupiter","Mars","Venus","Earth"],0],
-["What is the Kuiper Belt?",["Region beyond Neptune with icy bodies","Asteroid belt near Earth","A galaxy","A star cluster"],0],
-["What is the asteroid belt located between?",["Mars and Jupiter","Earth and Mars","Jupiter and Saturn","Venus and Earth"],0],
-["What is a planetary ring made of?",["Many small particles","One solid sheet","Only gas","Only light"],0],
-["What is axial tilt?",["Angle of a body's rotation axis","Planet mass","Orbit length","Atmosphere thickness"],0],
-["What is a super-Earth?",["Exoplanet larger than Earth but smaller than Neptune in many classifications","A star","A moon","A comet"],0],
-["What is a planetary system?",["Star and orbiting bodies","Only one planet","A galaxy cluster","A nebula"],0]
+"Team Galaxy": [
+{q:"What is a galaxy?",options:["A large system of stars, gas, dust, and dark matter held together by gravity","A single star","A group of planets only","A cloud inside Earth's atmosphere"],answer:0},
+{q:"Which galaxy contains our Solar System?",options:["Andromeda","Milky Way","Triangulum","Whirlpool"],answer:1},
+{q:"What type of galaxy is the Milky Way?",options:["Elliptical","Irregular","Barred spiral","Ring galaxy"],answer:2},
+{q:"What is the central region of a galaxy often called?",options:["The corona","The photosphere","The asteroid belt","The galactic bulge"],answer:3},
+{q:"What is a spiral arm?",options:["A curved region containing stars, gas, and dust in a spiral galaxy","A planet's ring","A type of black hole","A satellite orbit"],answer:0},
+{q:"What is the nearest large galaxy to the Milky Way?",options:["Sombrero Galaxy","Andromeda Galaxy","Whirlpool Galaxy","Pinwheel Galaxy"],answer:1},
+{q:"What is a galaxy cluster?",options:["A group of planets","A collection of stars inside one solar system","A large group of galaxies held together by gravity","A group of asteroids"],answer:2},
+{q:"What is the interstellar medium?",options:["The space between galaxies","The space inside a black hole","The space between planets","Gas and dust between stars within a galaxy"],answer:3},
+{q:"What is a nebula?",options:["A cloud of gas and dust in space","A type of planet","A black hole's event horizon","A galaxy cluster"],answer:0},
+{q:"What is the main evidence that galaxies contain dark matter?",options:["Their colours","Their gravitational effects, including galaxy rotation","Their sounds","Their surface temperature"],answer:1},
+{q:"What is a galaxy's redshift often used to study?",options:["Its chemical smell","Its exact shape only","Its motion and the expansion of the universe","Its number of planets"],answer:2},
+{q:"What is a quasar?",options:["A small rocky planet","A type of comet","A star cluster with no gas","An extremely luminous active galactic nucleus"],answer:3},
+{q:"What powers many active galactic nuclei?",options:["Matter falling toward a supermassive black hole","Nuclear fusion inside every planet","Reflected light from moons","Chemical reactions in dust"],answer:0},
+{q:"What is the galactic halo?",options:["The bright surface of a galaxy","A roughly spherical region surrounding a galaxy, containing stars and dark matter","A ring of planets","A cloud around the Sun"],answer:1},
+{q:"What is a globular cluster?",options:["A group of planets","A collection of black holes only","A dense, roughly spherical group of old stars","A cloud of water vapour"],answer:2},
+{q:"What happens when galaxies interact gravitationally?",options:["They stop moving","They lose all their stars immediately","They become planets","Their shapes and star-forming activity can change"],answer:3},
+{q:"What is the Local Group?",options:["The group of galaxies that includes the Milky Way and Andromeda","A group of stars inside the Sun","A group of planets around Jupiter","A cluster of asteroids"],answer:0},
+{q:"What is the Hubble-Lemaître law associated with?",options:["The age of individual stars","The relationship between a galaxy's distance and its recession speed on large scales","The temperature of planets","The rotation of black holes"],answer:1},
+{q:"What is a galaxy merger?",options:["A star becoming a planet","A galaxy losing its gravity","Two or more galaxies interacting and combining over time","A planet entering a galaxy"],answer:2},
+{q:"What is star formation in a galaxy commonly associated with?",options:["Empty space only","The event horizon of black holes","The surface of planets","Cold, dense regions of gas and dust"],answer:3},
+{q:"What is an elliptical galaxy?",options:["A galaxy with a smooth, rounded or elongated shape and little visible spiral structure","A galaxy made only of planets","A galaxy with no stars","A galaxy shaped exactly like a ring"],answer:0},
+{q:"What does the term galactic centre refer to?",options:["The edge of a galaxy","The central region of a galaxy","The nearest planet","The outer boundary of the universe"],answer:1},
+{q:"What is the cosmic web?",options:["A network of satellites","A pattern of planetary rings","The large-scale structure of the universe made of filaments, clusters, and voids","A web of material around stars"],answer:2},
+{q:"What is a galaxy's rotation curve?",options:["A diagram of its colour","A map of its planets","A record of its age","A graph showing orbital speed versus distance from its centre"],answer:3},
+{q:"Why do scientists study distant galaxies?",options:["Because observing distant objects lets us study earlier stages of cosmic history","Because they are closer than nearby stars","Because they do not move","Because they are all identical"],answer:0},
+{q:"What is a dwarf galaxy?",options:["A galaxy with no stars","A relatively small galaxy with fewer stars than large galaxies","A planet with a moon","A small region inside a star"],answer:1},
+{q:"What is an ultra-diffuse galaxy?",options:["A galaxy with no dark matter by definition","A galaxy that is always very bright","A galaxy with a large size but very low surface brightness","A galaxy made entirely of gas"],answer:2},
+{q:"What is the role of supernovae in galaxy evolution?",options:["They stop all star formation forever","They create planets directly","They remove all dark matter","They spread elements and can influence gas and star formation"],answer:3},
+{q:"What is a galactic void?",options:["A large region of space with relatively few galaxies","The centre of every galaxy","A black hole without an event horizon","A region filled with stars only"],answer:0},
+{q:"Why is the Milky Way difficult to map from the inside?",options:["It has no stars","We are located inside its disk, and dust can obscure parts of it","It is outside the observable universe","It does not rotate"],answer:1}
 ],
 
-"Team Neutron Star":[
-["What is a neutron star?",["Dense stellar remnant","Planet","Comet","Galaxy"],0],
-["Neutron stars can form after what event?",["Supernova","Solar eclipse","Meteor shower","Aurora"],0],
-["What is a pulsar?",["Rotating neutron star emitting beams","Planet","Nebula","Moon"],0],
-["What is the approximate size of a typical neutron star?",["City-sized","Larger than Sun","Earth-sized","Galaxy-sized"],0],
-["Which particle is abundant in neutron stars?",["Neutron","Photon","Atom only","Dust"],0],
-["What is a magnetar known for?",["Strong magnetic field","No gravity","Being a planet","Having rings"],0],
-["What is a supernova?",["Stellar explosion","Planet orbit","Comet tail","Galaxy rotation"],0],
-["What is a stellar remnant?",["Leftover after stellar evolution","New planet","Galaxy","Asteroid"],0],
-["What is neutron degeneracy pressure?",["Quantum pressure resisting compression","Wind pressure","Light pressure only","Ocean pressure"],0],
-["What is a millisecond pulsar?",["Very rapidly rotating pulsar","A planet","A galaxy","A comet"],0],
-["What is a binary neutron star system?",["Two neutron stars orbiting","Two planets","Two galaxies","A star and comet"],0],
-["What can binary neutron star mergers produce?",["Gravitational waves","Only sound","Solar wind","Earthquakes"],0],
-["What is a kilonova?",["Transient after neutron star merger","A planet","A nebula","A galaxy"],0],
-["What is a magnetosphere?",["Region influenced by magnetic field","Planet surface","Star core","Orbit"],0],
-["What is a pulsar timing signal?",["Regular pulses of radiation","Sound from space","Solar eclipse","Meteor"],0],
-["What is a neutron star crust?",["Outer solid layer","Atmosphere of Earth","Comet tail","Galaxy arm"],0],
-["What is a stellar core collapse?",["Core rapidly compressing","Planet cooling","Galaxy expanding","Moon forming"],0],
-["What is a superfluid?",["Fluid with unusual quantum behaviour","Solid rock","Hot gas only","Dust"],0],
-["What is a superconductor?",["Material with zero electrical resistance below conditions","A star","A planet","A gas"],0],
-["What is a gamma-ray burst?",["Intense gamma radiation event","A moon","A comet","A galaxy"],0],
-["What is a neutron star equation of state?",["Relationship between pressure and density","Orbit chart","Star colour scale","Distance unit"],0],
-["What is a white dwarf?",["Dense stellar remnant","Gas giant","Galaxy","Comet"],0],
-["What is a black widow pulsar?",["Pulsar that erodes a companion","A galaxy","A planet","A nebula"],0],
-["What is a glitch in pulsar timing?",["Sudden spin-rate change","A satellite failure","A solar flare","A comet impact"],0],
-["What is a stellar magnetic field?",["Magnetic field produced by star","A planet's orbit","A galaxy arm","A crater"],0],
-["What is a neutron star merger remnant?",["Possible massive compact object","A comet","A moon","A planet"],0],
-["What does NICER study?",["Neutron stars using X-rays","Only planets","Ocean tides","Earthquakes"],0],
-["What is an X-ray pulsar?",["Pulsar emitting X-rays","A planet","A comet","A galaxy"],0],
-["What is gravitational-wave astronomy?",["Studying waves in spacetime","Studying sound waves","Studying ocean waves","Studying clouds"],0],
-["What is the Tolman–Oppenheimer–Volkoff limit about?",["Maximum stable neutron-star mass","Planet temperature","Galaxy size","Star colour"],0]
+"Team Neutron Star": [
+{q:"What is a neutron star?",options:["A planet made of ice","A very dense remnant of a massive star after a supernova","A newly formed galaxy","A type of asteroid"],answer:1},
+{q:"How are many neutron stars formed?",options:["By planets colliding","By gas clouds freezing","By the collapse of the core of a massive star","By comets merging"],answer:2},
+{q:"Why are neutron stars extremely dense?",options:["They contain large amounts of empty space","They have very thick atmospheres","They are made mostly of ordinary gas","Their matter is compressed into an extremely small volume"],answer:3},
+{q:"What is a pulsar?",options:["A rotating neutron star that produces beams of radiation observed as pulses","A young planet","A type of galaxy","A black hole with rings"],answer:0},
+{q:"What causes a pulsar's regular pulses?",options:["Its atmosphere expanding","Its rotating radiation beams sweeping across our line of sight","Its orbit around Earth","Its surface changing colour"],answer:1},
+{q:"What is the approximate size of a typical neutron star?",options:["The size of the Sun","The size of Earth","Around 20 kilometres across","The size of Jupiter"],answer:2},
+{q:"What is a magnetar?",options:["A neutron star with an unusually powerful magnetic field","A planet with a magnetic field","A type of comet","A small galaxy"],answer:0},
+{q:"What is the Chandrasekhar limit related to?",options:["The maximum size of a galaxy","The speed of light","The distance to the Moon","The maximum mass of a stable white dwarf supported by electron degeneracy pressure"],answer:3},
+{q:"What is electron degeneracy pressure?",options:["A pressure caused by sunlight","A quantum-mechanical pressure associated with the Pauli exclusion principle","Pressure from a star's atmosphere","Pressure caused by magnetic storms"],answer:1},
+{q:"What supports a typical neutron star against further gravitational collapse?",options:["Air pressure","Chemical energy","Neutron degeneracy pressure and nuclear interactions","Sunlight"],answer:2},
+{q:"What is a binary neutron star system?",options:["Two neutron stars orbiting one another","A neutron star orbiting Earth","A neutron star with two surfaces","Two planets orbiting a neutron star"],answer:0},
+{q:"What can happen when two neutron stars merge?",options:["They become ordinary planets","They stop producing gravity","They turn into a comet","They can produce gravitational waves and heavy elements"],answer:3},
+{q:"What was detected in the 2017 event GW170817?",options:["A collision involving two neutron stars","A collision between Earth and the Moon","A solar flare","A black hole passing through the Solar System"],answer:0},
+{q:"What is a kilonova?",options:["A type of star cluster","A bright transient event associated with the merger of neutron stars or a neutron star and black hole","A planet-sized volcano","A type of pulsar signal"],answer:1},
+{q:"Why are neutron stars useful for testing fundamental physics?",options:["They have no gravity","They are made of ordinary gas","They contain matter under extreme density and pressure","They are always close to Earth"],answer:2},
+{q:"What is the crust of a neutron star?",options:["Its outer solid layer","Its atmosphere only","Its magnetic field","The space around it"],answer:0},
+{q:"What is a glitch in pulsar timing?",options:["A telescope error every time","A sudden small change in a pulsar's rotation rate","A neutron star disappearing","A star changing into a planet"],answer:1},
+{q:"What is the equation of state of neutron-star matter used to describe?",options:["The colour of the star","Its distance from Earth","How matter behaves under extreme pressure and density","The number of planets nearby"],answer:2},
+{q:"What is a neutron star's spin?",options:["Its temperature","Its brightness","Its distance from the galaxy","Its rotation around its own axis"],answer:3},
+{q:"Why can some neutron stars emit X-rays?",options:["Hot surface regions and surrounding high-energy processes can produce X-rays","They reflect only visible sunlight","They contain liquid water","They are made of burning oxygen"],answer:0},
+{q:"What is a millisecond pulsar?",options:["A pulsar that rotates once every hour","A rapidly rotating pulsar with a period of a few milliseconds","A pulsar that lasts only one millisecond","A neutron star that does not rotate"],answer:1},
+{q:"What is the Tolman-Oppenheimer-Volkoff limit?",options:["The maximum speed of a pulsar","The age of a neutron star","The maximum mass of a stable, non-rotating neutron star for a given matter model","The distance between two neutron stars"],answer:2},
+{q:"What is accretion in a neutron-star system?",options:["A star losing all its matter","A neutron star becoming a planet","A star stopping its rotation","Matter falling onto the neutron star from a companion or surrounding material"],answer:3},
+{q:"What is a low-mass X-ray binary?",options:["A system where a neutron star or black hole accretes matter from a low-mass companion star","Two planets orbiting a star","A pair of galaxies","A system containing only asteroids"],answer:0},
+{q:"What is the Pauli exclusion principle?",options:["A law that says stars cannot rotate","A quantum rule that identical fermions cannot occupy the same quantum state","A rule that planets cannot have moons","A law describing only gravity"],answer:1},
+{q:"What are gravitational waves from neutron-star mergers useful for?",options:["Measuring Earth's weather","Finding the exact colour of stars","Studying extreme gravity and the properties of dense matter","Detecting sound in space"],answer:2},
+{q:"What is the approximate density of neutron-star matter compared with ordinary matter?",options:["Much lower","Exactly the same","Only slightly higher","Enormously higher"],answer:3},
+{q:"What is a soft gamma repeater commonly associated with?",options:["A magnetar","A comet","A rocky planet","A white dwarf only"],answer:0},
+{q:"Why do neutron stars have strong surface gravity?",options:["They are very large","They pack a large mass into a very small radius","They are close to the Sun","They have thick clouds"],answer:1},
+{q:"What can measurements of neutron-star masses and radii help scientists understand?",options:["The colour of galaxies","The age of Earth","The behaviour of matter at nuclear densities","The speed of sound in the ocean"],answer:2}
 ]
+};let participant=null;
+let currentQuestions=[];
+let currentIndex=0;
+let answers={};
+let timeLeft=30*60;
+let timerInterval=null;
+let active=false;
+let submitting=false;
+let cameraStream=null;
+let audioContext=null;
+let audioAnalyser=null;
+let audioFrame=null;
+let faceLandmarker=null;
+let faceCheckInterval=null;
+let proctoringReport={
+  tabSwitches:0,
+  fullscreenExits:0,
+  faceMissing:0,
+  multipleFaces:0,
+  headTurns:0,
+  soundWarnings:0,
+  events:[]
 };
 
-let participant=null,current=0,answers={},time=1800,interval=null;
-let active=false,submitting=false,stream=null,questions=[];
-
 function show(id){
-  ["login","instructions","exam","submitted","adminLogin","adminDashboard"]
-  .forEach(x=>document.getElementById(x).classList.add("hidden"));
-  document.getElementById(id).classList.remove("hidden");
-  window.scrollTo(0,0);
+  document.querySelectorAll("main section").forEach(section=>{
+    section.classList.add("hidden");
+  });
+  const target=document.getElementById(id);
+  if(target) target.classList.remove("hidden");
 }
 
 function message(id,text){
-  const el=document.getElementById(id);
-  el.textContent=text;
-  el.classList.remove("hidden");
+  const element=document.getElementById(id);
+  element.textContent=text;
+  element.classList.remove("hidden");
+}
+
+function recordEvent(text){
+  const time=new Date().toLocaleTimeString();
+  proctoringReport.events.push({time,message:text});
+
+  const area=document.getElementById("events");
+  if(area){
+    const item=document.createElement("p");
+    item.className="small";
+    item.textContent=time+" — "+text;
+    area.prepend(item);
+  }
 }
 
 function login(){
-  const n=document.getElementById("name").value.trim();
-  const c=document.getElementById("code").value.trim().toUpperCase();
+  const name=document.getElementById("name").value.trim();
+  const code=document.getElementById("code").value.trim().toUpperCase();
 
-  if(!n||!c){
+  if(!name||!code){
     message("message","Please enter your registered name and unique code.");
     return;
   }
 
-  const person=participants[c];
+  const registered=participants[code];
 
-  if(!person||person.name.toLowerCase()!==n.toLowerCase()){
-    message("message","Invalid name or examination code. Please check your details.");
+  if(!registered){
+    message("message","Invalid examination code.");
+    return;
+  }
+
+  if(name.toLowerCase()!==registered.name.toLowerCase()){
+    message("message","The name does not match this examination code.");
     return;
   }
 
   participant={
-    name:person.name,
-    code:c,
-    team:person.team
+    name:registered.name,
+    code:code,
+    team:registered.team
   };
 
-  document.getElementById("message").classList.add("hidden");
+  const bank=banks[participant.team];
+
+  if(!bank||bank.length!==30){
+    message("message","The question bank is unavailable. Please contact the administrator.");
+    return;
+  }
+
+  currentQuestions=bank;
   document.getElementById("teamName").textContent=
-    "Assigned team: "+participant.team;
+    "Registered participant: "+participant.name+" | "+participant.team;
 
   show("instructions");
 }
+
+async function startExam(){
+  if(!participant||currentQuestions.length!==30){
+    alert("Please log in again.");
+    show("login");
+    return;
+  }
+
+  answers={};
+  currentIndex=0;
+  timeLeft=30*60;
+  active=true;
+  submitting=false;
+
+  proctoringReport={
+    tabSwitches:0,
+    fullscreenExits:0,
+    faceMissing:0,
+    multipleFaces:0,
+    headTurns:0,
+    soundWarnings:0,
+    events:[]
+  };
+
+  document.getElementById("examTeam").textContent=participant.team;
+  document.getElementById("events").innerHTML="";
+  document.getElementById("warningArea").innerHTML="";
+
+  show("exam");
+  displayQuestion();
+  updateTimer();
+
+  timerInterval=setInterval(()=>{
+    if(!active)return;
+    timeLeft--;
+    updateTimer();
+
+    if(timeLeft<=0){
+      clearInterval(timerInterval);
+      submitExam(true);
+    }
+  },1000);
+
+  await enterFullscreen();
+  await startCamera();
+}
+
+function updateTimer(){
+  const minutes=Math.floor(timeLeft/60);
+  const seconds=timeLeft%60;
+  document.getElementById("timer").textContent=
+    String(minutes).padStart(2,"0")+":"+
+    String(seconds).padStart(2,"0");
+}
+
+function displayQuestion(){
+  const q=currentQuestions[currentIndex];
+
+  document.getElementById("progress").textContent=
+    "Question "+(currentIndex+1)+" of "+currentQuestions.length;
+
+  document.getElementById("question").textContent=q.q;
+
+  const options=document.getElementById("options");
+  options.innerHTML="";
+
+  q.options.forEach((option,index)=>{
+    const label=document.createElement("label");
+    label.className="option";
+
+    const radio=document.createElement("input");
+    radio.type="radio";
+    radio.name="answer";
+    radio.value=index;
+    radio.checked=answers[currentIndex]===index;
+
+    radio.addEventListener("change",()=>{
+      answers[currentIndex]=index;
+    });
+
+    label.appendChild(radio);
+    label.appendChild(document.createTextNode(option));
+    options.appendChild(label);
+  });
+}
+
+function nextQuestion(){
+  if(currentIndex<currentQuestions.length-1){
+    currentIndex++;
+    displayQuestion();
+  }
+}
+
+function previousQuestion(){
+  if(currentIndex>0){
+    currentIndex--;
+    displayQuestion();
+  }
+}
+
+function confirmSubmit(){
+  const answered=Object.keys(answers).length;
+  const unanswered=currentQuestions.length-answered;
+
+  const text=unanswered>0
+    ? "You have "+unanswered+" unanswered questions. Submit anyway?"
+    : "Are you sure you want to submit your examination?";
+
+  if(confirm(text)){
+    submitExam(false);
+  }
+}
+
+async function submitExam(auto){
+  if(!active||submitting)return;
+
+  submitting=true;
+  active=false;
+
+  if(timerInterval)clearInterval(timerInterval);
+  stopMonitoring();
+
+  const finalAnswers=currentQuestions.map((question,index)=>({
+    question:index+1,
+    selected:answers[index]===undefined?null:answers[index],
+    correct:question.answer
+  }));
+
+  const submission={
+    participant_id:null,
+    participant_name:participant.name,
+    participant_code:participant.code,
+    team:participant.team,
+    answers:finalAnswers,
+    proctoring_data:proctoringReport,
+    status:auto?"auto_submitted":"submitted"
+  };
+
+  try{
+    if(!databaseReady||!db){
+      throw new Error("Database connection is unavailable.");
+    }
+
+    const {error}=await db
+      .from("exam_submissions")
+      .insert(submission);
+
+    if(error)throw error;
+
+    document.getElementById("submitMessage").textContent=
+      auto
+      ? "Time ended. Your examination was automatically submitted successfully."
+      : "Your examination was submitted successfully.";
+
+    show("submitted");
+
+  }catch(error){
+    console.error("Submission error:",error);
+
+    document.getElementById("submitMessage").textContent=
+      "Your answers could not be submitted. Please contact the administrator. Error: "+
+      (error.message||"Unknown database error");
+
+    show("submitted");
+  }finally{
+    submitting=false;
+    stopCamera();
+    exitFullscreen();
+  }
+}
+
+async function enterFullscreen(){
+  try{
+    if(!document.fullscreenElement){
+      await document.documentElement.requestFullscreen();
+    }
+  }catch(error){
+    console.log("Fullscreen unavailable:",error);
+  }
+}
+
+async function exitFullscreen(){
+  try{
+    if(document.fullscreenElement){
+      await document.exitFullscreen();
+    }
+  }catch(error){
+    console.log(error);
+  }
+}
+
+async function startCamera(){
+  try{
+    cameraStream=await navigator.mediaDevices.getUserMedia({
+      video:{facingMode:"user"},
+      audio:true
+    });
+
+    const video=document.getElementById("camera");
+    video.srcObject=cameraStream;
+
+    startAudioMonitoring();
+    startFaceMonitoring();
+
+    recordEvent("Camera and microphone permissions granted.");
+  }catch(error){
+    console.warn("Camera or microphone unavailable:",error);
+    recordEvent("Camera or microphone permission unavailable. Examination continues.");
+  }
+}
+
+function stopCamera(){
+  if(cameraStream){
+    cameraStream.getTracks().forEach(track=>track.stop());
+    cameraStream=null;
+  }
+
+  const video=document.getElementById("camera");
+  if(video)video.srcObject=null;
+}
+
+function startAudioMonitoring(){
+  try{
+    if(!cameraStream)return;
+
+    const audioTrack=cameraStream.getAudioTracks()[0];
+    if(!audioTrack)return;
+
+    audioContext=new (window.AudioContext||window.webkitAudioContext)();
+    const source=audioContext.createMediaStreamSource(
+      new MediaStream([audioTrack])
+    );
+
+    audioAnalyser=audioContext.createAnalyser();
+    audioAnalyser.fftSize=512;
+    source.connect(audioAnalyser);
+
+    const data=new Uint8Array(audioAnalyser.frequencyBinCount);
+    let loudStart=null;
+    let lastWarning=0;
+
+    function checkAudio(){
+      if(!active||!audioAnalyser)return;
+
+      audioAnalyser.getByteFrequencyData(data);
+
+      let total=0;
+      for(let i=0;i<data.length;i++)total+=data[i];
+
+      const average=total/data.length;
+      const now=Date.now();
+
+      if(average>65){
+        if(!loudStart)loudStart=now;
+
+        if(now-loudStart>1200&&now-lastWarning>10000){
+          proctoringReport.soundWarnings++;
+          lastWarning=now;
+          recordEvent("Loud sound detected by local audio-level check.");
+        }
+      }else{
+        loudStart=null;
+      }
+
+      audioFrame=requestAnimationFrame(checkAudio);
+    }
+
+    checkAudio();
+  }catch(error){
+    console.log("Audio monitoring unavailable:",error);
+  }
+}
+
+async function startFaceMonitoring(){
+  try{
+    const video=document.getElementById("camera");
+    if(!video||!cameraStream)return;
+
+    const vision=await import(
+      "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm"
+    );
+
+    const files=await vision.FilesetResolver.forVisionTasks(
+      "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+    );
+
+    faceLandmarker=await vision.FaceLandmarker.createFromOptions(files,{
+      baseOptions:{
+        modelAssetPath:
+          "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+        delegate:"CPU"
+      },
+      runningMode:"VIDEO",
+      numFaces:2
+    });
+
+    let lastFaceWarning=0;
+
+    faceCheckInterval=setInterval(()=>{
+      if(!active||!faceLandmarker||video.readyState<2)return;
+
+      try{
+        const result=faceLandmarker.detectForVideo(video,performance.now());
+        const count=result.faceLandmarks.length;
+        const now=Date.now();
+
+        if(count===0&&now-lastFaceWarning>5000){
+          proctoringReport.faceMissing++;
+          lastFaceWarning=now;
+          recordEvent("No face detected in the camera frame.");
+        }else if(count>1&&now-lastFaceWarning>5000){
+          proctoringReport.multipleFaces++;
+          lastFaceWarning=now;
+          recordEvent("More than one face detected in the camera frame.");
+        }
+      }catch(error){
+        console.log("Face check error:",error);
+      }
+    },1500);
+
+  }catch(error){
+    console.warn("Face monitoring unavailable:",error);
+    recordEvent("Face monitoring could not be started.");
+  }
+}
+
+function stopMonitoring(){
+  if(audioFrame)cancelAnimationFrame(audioFrame);
+  if(faceCheckInterval)clearInterval(faceCheckInterval);
+
+  audioFrame=null;
+  faceCheckInterval=null;
+
+  if(audioContext){
+    audioContext.close().catch(()=>{});
+    audioContext=null;
+  }
+
+  faceLandmarker=null;
+}
+
+document.addEventListener("visibilitychange",()=>{
+  if(active&&document.hidden){
+    proctoringReport.tabSwitches++;
+    recordEvent("Browser tab or window became inactive.");
+  }
+});
+
+document.addEventListener("fullscreenchange",()=>{
+  if(active&&!document.fullscreenElement){
+    proctoringReport.fullscreenExits++;
+    recordEvent("Fullscreen mode was exited.");
+  }
+});
+
+window.addEventListener("offline",()=>{
+  if(active)recordEvent("Internet connection lost.");
+});
+
+window.addEventListener("online",()=>{
+  if(active)recordEvent("Internet connection restored.");
+});
 
 function adminLogin(){
   const entered=document.getElementById("adminId").value.trim();
 
   if(entered!==ADMIN_ID){
-    message("adminMessage","Invalid Admin ID.");
+    message("adminMessage","Incorrect admin ID.");
     return;
   }
 
-  document.getElementById("adminMessage").classList.add("hidden");
   show("adminDashboard");
   loadSubmissions();
 }
@@ -429,13 +830,14 @@ async function loadSubmissions(){
   list.innerHTML="";
   count.textContent="Loading submissions...";
 
-  if(!databaseReady){
-    count.textContent="Database unavailable: "+databaseError;
+  if(!databaseReady||!db){
+    count.textContent="Database connection unavailable.";
     return;
   }
 
   try{
-    const {data,error}=await db.from("exam_submissions")
+    const {data,error}=await db
+      .from("exam_submissions")
       .select("id,participant_name,participant_code,team,answers,proctoring_data,submitted_at,status")
       .order("submitted_at",{ascending:false});
 
@@ -444,47 +846,42 @@ async function loadSubmissions(){
     count.textContent="Total submissions: "+data.length;
 
     if(!data.length){
-      list.textContent="No examinations submitted yet.";
+      list.textContent="No submissions found.";
       return;
     }
 
-    data.forEach((exam,index)=>{
+    data.forEach(item=>{
       const card=document.createElement("div");
       card.className="admin-item";
 
-      const heading=document.createElement("h3");
-      heading.textContent=(index+1)+". "+(exam.participant_name||"Unknown participant");
+      const title=document.createElement("h3");
+      title.textContent=item.participant_name||"Unknown participant";
 
-      const code=document.createElement("p");
-      code.textContent="Participant ID: "+(exam.participant_code||"Not recorded");
-
-      const team=document.createElement("p");
-      team.textContent="Team: "+(exam.team||"Not recorded");
+      const details=document.createElement("p");
+      details.className="small";
+      details.textContent=
+        "Code: "+(item.participant_code||"-")+
+        " | Team: "+(item.team||"-")+
+        " | Status: "+(item.status||"-");
 
       const date=document.createElement("p");
+      date.className="small";
       date.textContent="Submitted: "+
-        (exam.submitted_at?new Date(exam.submitted_at).toLocaleString():"Not recorded");
+        (item.submitted_at?new Date(item.submitted_at).toLocaleString():"Unknown");
 
-      const status=document.createElement("p");
-      status.textContent="Status: "+(exam.status||"Not recorded");
+      const answerHeading=document.createElement("h4");
+      answerHeading.textContent="Answers";
 
-      const reportTitle=document.createElement("h4");
-      reportTitle.textContent="Proctoring summary";
+      const answerText=document.createElement("pre");
+      answerText.textContent=JSON.stringify(item.answers,null,2);
 
-      const reportBox=document.createElement("pre");
-      reportBox.textContent=JSON.stringify(exam.proctoring_data||{},null,2);
+      const reportHeading=document.createElement("h4");
+      reportHeading.textContent="Proctoring report";
 
-      const answerTitle=document.createElement("h4");
-      answerTitle.textContent="Submitted answers";
+      const reportText=document.createElement("pre");
+      reportText.textContent=JSON.stringify(item.proctoring_data,null,2);
 
-      const answerBox=document.createElement("pre");
-      answerBox.textContent=JSON.stringify(exam.answers||{},null,2);
-
-      card.append(
-        heading,code,team,date,status,
-        reportTitle,reportBox,answerTitle,answerBox
-      );
-
+      card.append(title,details,date,answerHeading,answerText,reportHeading,reportText);
       list.appendChild(card);
     });
 
@@ -493,598 +890,6 @@ async function loadSubmissions(){
     count.textContent="Could not load submissions: "+error.message;
   }
 }
-
-async function startExam(){
-  if(!participant){
-    show("login");
-    return;
-  }
-
-  questions=banks[participant.team];
-
-  if(!questions||questions.length!==30){
-    alert("The question bank is unavailable.");
-    return;
-  }
-
-  current=0;
-  answers={};
-  time=1800;
-  active=true;
-  submitting=false;
-
-  document.getElementById("examTeam").textContent=participant.team;
-  document.getElementById("events").innerHTML="";
-  document.getElementById("warningArea").innerHTML="";
-  document.getElementById("timer").textContent="30:00";
-
-  show("exam");
-  log("Examination started.");
-
-  try{
-    if(!navigator.mediaDevices?.getUserMedia){
-      throw new Error("Camera and microphone access is not supported in this browser.");
-    }
-
-    stream=await navigator.mediaDevices.getUserMedia({
-      video:{facingMode:"user"},
-      audio:{
-        echoCancellation:true,
-        noiseSuppression:true,
-        autoGainControl:true
-      }
-    });
-
-    document.getElementById("camera").srcObject=stream;
-
-  }catch(error){
-    console.warn("Media permission unavailable:",error);
-    showWarning("Camera or microphone permission is unavailable. The examination can continue, but related checks are disabled.");
-  }
-
-  displayQuestion();
-
-  clearInterval(interval);
-  interval=setInterval(updateTimer,1000);
-
-  if(stream){
-    if(window.startAudioMonitoring){
-      window.startAudioMonitoring(stream);
-    }
-
-    if(window.startFaceMonitoring){
-      try{
-        await window.startFaceMonitoring();
-      }catch(error){
-        console.warn(error);
-        showWarning("Camera analysis could not start. This is not a misconduct finding.");
-      }
-    }
-  }
-}
-
-function displayQuestion(){
-  const q=questions[current];
-
-  document.getElementById("progress").textContent=
-    "Question "+(current+1)+" of "+questions.length+
-    " | Answered: "+Object.keys(answers).length;
-
-  document.getElementById("question").textContent=q[0];
-
-  const options=document.getElementById("options");
-  options.innerHTML="";
-
-  q[1].forEach((value,index)=>{
-    const label=document.createElement("label");
-    label.className="option";
-
-    const radio=document.createElement("input");
-    radio.type="radio";
-    radio.name="answer";
-    radio.value=index;
-    radio.checked=answers[current]===index;
-
-    radio.addEventListener("change",()=>{
-      answers[current]=index;
-      displayQuestion();
-    });
-
-    label.append(radio,document.createTextNode(" "+value));
-    options.appendChild(label);
-  });
-}
-
-function nextQuestion(){
-  if(current<questions.length-1){
-    current++;
-    displayQuestion();
-  }
-}
-
-function previousQuestion(){
-  if(current>0){
-    current--;
-    displayQuestion();
-  }
-}
-
-function updateTimer(){
-  if(!active)return;
-
-  time--;
-
-  document.getElementById("timer").textContent=
-    String(Math.floor(time/60)).padStart(2,"0")+":"+
-    String(time%60).padStart(2,"0");
-
-  if(time<=0){
-    clearInterval(interval);
-    submitExam(true);
-  }
-}
-
-function confirmSubmit(){
-  if(!active||submitting)return;
-
-  if(confirm("Are you sure you want to submit your examination?")){
-    submitExam(false);
-  }
-}
-
-async function submitExam(auto=false){
-  if(!active||submitting)return;
-
-  if(!databaseReady){
-    alert("Submission cannot be saved. Check the Supabase setup.");
-    return;
-  }
-
-  submitting=true;
-
-  const button=document.querySelector('#exam button[onclick="confirmSubmit()"]');
-
-  if(button){
-    button.disabled=true;
-    button.textContent="Submitting...";
-  }
-
-  clearInterval(interval);
-
-  try{
-    const proctoringReport=window.getProctoringReport
-      ?window.getProctoringReport()
-      :{};
-
-    const {error}=await db.from("exam_submissions").insert({
-      participant_id:null,
-      participant_name:participant.name,
-      participant_code:participant.code,
-      team:participant.team,
-      answers:answers,
-      proctoring_data:proctoringReport,
-      status:auto?"auto_submitted":"submitted"
-    });
-
-    if(error)throw error;
-
-    active=false;
-    stopAllMonitoring();
-
-    if(stream){
-      stream.getTracks().forEach(track=>track.stop());
-      stream=null;
-    }
-
-    document.getElementById("submitMessage").textContent=auto
-      ?"Time ended. Your examination was automatically submitted successfully."
-      :"Your examination was successfully submitted.";
-
-    show("submitted");
-
-  }catch(error){
-    console.error("Submission failed:",error);
-    submitting=false;
-
-    if(button){
-      button.disabled=false;
-      button.textContent="Submit Examination";
-    }
-
-    alert("Submission failed: "+error.message+
-      "\nYour answers are still on this page. Please try again.");
-  }
-}
-
-function enterFullscreen(){
-  if(!document.fullscreenElement){
-    document.documentElement.requestFullscreen?.().catch(console.warn);
-  }
-}
-
-function log(text){
-  if(!active)return;
-
-  const item=document.createElement("div");
-  item.className="notice";
-  item.textContent=text+" — "+new Date().toLocaleTimeString();
-
-  document.getElementById("events").prepend(item);
-}
-
-function showWarning(text){
-  if(!active)return;
-
-  const item=document.createElement("div");
-  item.className="warning";
-  item.textContent="NOTICE: "+text;
-
-  document.getElementById("warningArea").prepend(item);
-  log("Notice: "+text);
-}
-
-function stopAllMonitoring(){
-  if(window.stopFaceMonitoring)window.stopFaceMonitoring();
-  if(window.stopAudioMonitoring)window.stopAudioMonitoring();
-}
-
-window.isExamActive=()=>active;
-window.showExamWarning=showWarning;
-window.showWarning=showWarning;
-
-document.addEventListener("visibilitychange",()=>{
-  if(document.hidden&&active){
-    showWarning("The examination tab is not currently visible.");
-  }
-});
-
-document.addEventListener("fullscreenchange",()=>{
-  if(!document.fullscreenElement&&active){
-    showWarning("Fullscreen mode was exited.");
-  }
-});
-
-window.addEventListener("offline",()=>{
-  if(active)showWarning("Internet connection lost.");
-});
-
-window.addEventListener("online",()=>{
-  if(active)log("Internet connection restored.");
-});
-</script>
-
-<script type="module">
-import {
-  FaceLandmarker,
-  FilesetResolver
-} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm";
-
-let landmarker;
-let running=false;
-let frameId=null;
-
-let baseline=null;
-let calibration=[];
-
-let eyeStart=null;
-let headStart=null;
-let faceStart=null;
-let multipleStart=null;
-
-let eyeCounted=false;
-let headCounted=false;
-let faceCounted=false;
-let multipleCounted=false;
-
-let misconductCount=0;
-
-const misconductCounts={
-  eyes_away:0,
-  head_turned:0,
-  face_missing:0,
-  multiple_people:0
-};
-
-const video=document.getElementById("camera");
-
-const EYE_TIME=5000;
-const OTHER_TIME=1000;
-
-function warning(category,message){
-  misconductCount++;
-  misconductCounts[category]++;
-
-  if(typeof window.showWarning==="function"){
-    window.showWarning(message);
-  }else{
-    console.warn(message);
-  }
-}
-
-function eyePosition(p,iris,a,b,upper,lower){
-  const width=Math.max(
-    Math.hypot(p[a].x-p[b].x,p[a].y-p[b].y),
-    0.001
-  );
-
-  const height=Math.max(
-    Math.abs(p[upper].y-p[lower].y),
-    0.001
-  );
-
-  return {
-    x:(p[iris].x-(p[a].x+p[b].x)/2)/width,
-    y:(p[iris].y-(p[upper].y+p[lower].y)/2)/height
-  };
-}
-
-function measurements(p){
-  const left=eyePosition(p,468,33,133,159,145);
-  const right=eyePosition(p,473,362,263,386,374);
-
-  const eyeX=(p[33].x+p[133].x+p[362].x+p[263].x)/4;
-  const eyeY=(p[33].y+p[133].y+p[362].y+p[263].y)/4;
-
-  const width=Math.max(Math.abs(p[263].x-p[33].x),0.001);
-  const height=Math.max(Math.abs(p[152].y-eyeY),0.001);
-
-  return {
-    leftX:left.x,
-    leftY:left.y,
-    rightX:right.x,
-    rightY:right.y,
-    headX:(p[1].x-eyeX)/width,
-    headY:(p[1].y-eyeY)/height
-  };
-}
-
-function average(values){
-  const result={};
-
-  for(const key of Object.keys(values[0])){
-    result[key]=values.reduce((sum,item)=>sum+item[key],0)/values.length;
-  }
-
-  return result;
-}
-
-async function startFaceMonitoring(){
-  if(!video.srcObject)return;
-
-  const vision=await FilesetResolver.forVisionTasks(
-    "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
-  );
-
-  landmarker=await FaceLandmarker.createFromOptions(vision,{
-    baseOptions:{
-      modelAssetPath:
-        "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"
-    },
-    runningMode:"VIDEO",
-    numFaces:4
-  });
-
-  running=true;
-  baseline=null;
-  calibration=[];
-
-  misconductCount=0;
-  misconductCounts.eyes_away=0;
-  misconductCounts.head_turned=0;
-  misconductCounts.face_missing=0;
-  misconductCounts.multiple_people=0;
-
-  eyeStart=headStart=faceStart=multipleStart=null;
-  eyeCounted=headCounted=faceCounted=multipleCounted=false;
-
-  monitor();
-}
-
-function monitor(){
-  if(!running)return;
-
-  if(video.readyState>=2){
-    const result=landmarker.detectForVideo(video,performance.now());
-    const faces=result.faceLandmarks||[];
-    const now=Date.now();
-
-    // NO FACE: 1 second
-    if(faces.length===0){
-      faceStart??=now;
-
-      if(now-faceStart>=OTHER_TIME&&!faceCounted){
-        warning("face_missing","No face detected for 1 second.");
-        faceCounted=true;
-      }
-    }else{
-      faceStart=null;
-      faceCounted=false;
-    }
-
-    // MULTIPLE PEOPLE: 1 second
-    if(faces.length>1){
-      multipleStart??=now;
-
-      if(now-multipleStart>=OTHER_TIME&&!multipleCounted){
-        warning("multiple_people","Multiple people detected.");
-        multipleCounted=true;
-      }
-    }else{
-      multipleStart=null;
-      multipleCounted=false;
-    }
-
-    if(faces.length>0){
-      const m=measurements(faces[0]);
-
-      // Calibrate using the participant's initial position.
-      if(!baseline){
-        calibration.push(m);
-
-        if(calibration.length>=30){
-          baseline=average(calibration);
-        }
-      }else{
-        // EYES: 5 seconds
-        const eyesAway=
-          Math.abs(m.leftX-baseline.leftX)>0.20||
-          Math.abs(m.leftY-baseline.leftY)>0.20||
-          Math.abs(m.rightX-baseline.rightX)>0.20||
-          Math.abs(m.rightY-baseline.rightY)>0.20;
-
-        if(eyesAway){
-          eyeStart??=now;
-
-          if(now-eyeStart>=EYE_TIME&&!eyeCounted){
-            warning("eyes_away","Eyes looking away for 5 seconds.");
-            eyeCounted=true;
-          }
-        }else{
-          eyeStart=null;
-          eyeCounted=false;
-        }
-
-        // HEAD: 1 second
-        const headAway=
-          Math.abs(m.headX-baseline.headX)>0.075||
-          Math.abs(m.headY-baseline.headY)>0.075;
-
-        if(headAway){
-          headStart??=now;
-
-          if(now-headStart>=OTHER_TIME&&!headCounted){
-            warning("head_turned","Head turned away for 1 second.");
-            headCounted=true;
-          }
-        }else{
-          headStart=null;
-          headCounted=false;
-        }
-      }
-    }
-  }
-
-  frameId=requestAnimationFrame(monitor);
-}
-
-// Make proctoring counts available to the submission code.
-window.getMisconductCount=()=>misconductCount;
-
-window.getProctoringReport=()=>({
-  ...misconductCounts,
-  total:misconductCount
-});
-
-window.startFaceMonitoring=startFaceMonitoring;
-
-window.stopFaceMonitoring=()=>{
-  running=false;
-
-  if(frameId)cancelAnimationFrame(frameId);
-
-  if(landmarker){
-    landmarker.close();
-    landmarker=null;
-  }
-};
-</script>
-
-<script>
-/* Local sound-level activity check only. It does NOT recognise speech. */
-let audioContext=null,audioAnimation=null,audioAnalyser=null;
-let audioStartedAt=0,audioBaselineSamples=[],audioLastWarning=0,audioLoudSince=null;
-
-function startAudioMonitoring(mediaStream){
-  const track=mediaStream.getAudioTracks()[0];
-  if(!track)return;
-
-  try{
-    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-    if(!AudioContextClass)throw new Error("Audio analysis is not supported.");
-
-    audioContext=new AudioContextClass();
-
-    const source=audioContext.createMediaStreamSource(new MediaStream([track]));
-    audioAnalyser=audioContext.createAnalyser();
-    audioAnalyser.fftSize=1024;
-
-    source.connect(audioAnalyser);
-
-    audioStartedAt=Date.now();
-    audioBaselineSamples=[];
-    audioLoudSince=null;
-
-    const samples=new Uint8Array(audioAnalyser.fftSize);
-
-    function analyse(){
-      if(!window.isExamActive?.()||!audioAnalyser)return;
-
-      audioAnalyser.getByteTimeDomainData(samples);
-
-      let sum=0;
-
-      for(let i=0;i<samples.length;i++){
-        const v=(samples[i]-128)/128;
-        sum+=v*v;
-      }
-
-      const rms=Math.sqrt(sum/samples.length);
-
-      if(Date.now()-audioStartedAt<2500){
-        audioBaselineSamples.push(rms);
-      }else{
-        const baseline=audioBaselineSamples.length
-          ?audioBaselineSamples.reduce((a,b)=>a+b,0)/audioBaselineSamples.length
-          :0.008;
-
-        const threshold=Math.max(0.045,baseline*3.5);
-
-        if(rms>threshold){
-          if(audioLoudSince===null)audioLoudSince=Date.now();
-
-          if(Date.now()-audioLoudSince>1200&&Date.now()-audioLastWarning>12000){
-            audioLastWarning=Date.now();
-
-            window.showExamWarning?.(
-              "Possible speech or background sound detected. Please keep your surroundings quiet. This is only a sound-level estimate."
-            );
-
-            audioLoudSince=Date.now();
-          }
-        }else{
-          audioLoudSince=null;
-        }
-      }
-
-      audioAnimation=requestAnimationFrame(analyse);
-    }
-
-    analyse();
-
-  }catch(error){
-    console.warn("Microphone analysis unavailable:",error);
-    window.showExamWarning?.("Microphone sound analysis is unavailable.");
-  }
-}
-
-function stopAudioMonitoring(){
-  if(audioAnimation){
-    cancelAnimationFrame(audioAnimation);
-    audioAnimation=null;
-  }
-
-  if(audioContext){
-    audioContext.close().catch(()=>{});
-    audioContext=null;
-  }
-
-  audioAnalyser=null;
-  audioBaselineSamples=[];
-  audioLoudSince=null;
-}
-
-window.startAudioMonitoring=startAudioMonitoring;
-window.stopAudioMonitoring=stopAudioMonitoring;
 </script>
 
 </body>
