@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -37,6 +38,7 @@ footer{text-align:center;padding:25px;color:#888;margin-top:40px}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">COSMO<span>VERSE</span></div>
 <div>
@@ -46,6 +48,7 @@ footer{text-align:center;padding:25px;color:#888;margin-top:40px}
 </header>
 
 <main class="container">
+
 <section id="login">
 <h1>Welcome to COSMOVERSE</h1>
 <p>Question · Learn · Discover</p>
@@ -130,6 +133,7 @@ Camera and microphone permissions are requested when you start. Face and sound c
 <button class="full" onclick="adminLogout()">Logout</button>
 </div>
 </section>
+
 </main>
 
 <footer>COSMOVERSE · Question · Learn · Discover</footer>
@@ -146,15 +150,15 @@ let databaseReady=false;
 let databaseError="";
 
 try{
- if(!window.supabase) throw new Error("Supabase library did not load.");
- if(!SUPABASE_KEY || SUPABASE_KEY==="PASTE_YOUR_PUBLISHABLE_KEY_HERE"){
-  throw new Error("Add your Supabase publishable key in the HTML first.");
- }
- db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
- databaseReady=true;
+  if(!window.supabase) throw new Error("Supabase library did not load.");
+  if(!SUPABASE_KEY || SUPABASE_KEY==="PASTE_YOUR_PUBLISHABLE_KEY_HERE"){
+    throw new Error("Add your Supabase publishable key in the HTML first.");
+  }
+  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  databaseReady=true;
 }catch(error){
- databaseError=error.message;
- console.error(error);
+  databaseError=error.message;
+  console.error(error);
 }
 
 const participants = {
@@ -187,6 +191,7 @@ const participants = {
   "G-774T": {name:"Surendhar",team:"Team Galaxy"},
   "G-773T": {name:"Akshaya",team:"Team Galaxy"}
 };
+
 const banks={
 "Team Black Hole":[
 ["What is the boundary around a black hole?",["Event horizon","Photosphere","Orbit","Core"],0],
@@ -220,6 +225,7 @@ const banks={
 ["What is a gravitational singularity in classical theory?",["A region where equations break down","A planet","A star cluster","A comet"],0],
 ["What carries gravitational waves?",["Changes in spacetime curvature","Sound waves","Ocean waves","Light alone"],0]
 ],
+
 "Team Galaxy":[
 ["What galaxy contains our Solar System?",["Milky Way","Andromeda","Whirlpool","Sombrero"],0],
 ["What type of galaxy is the Milky Way?",["Barred spiral","Elliptical","Irregular","Ring"],0],
@@ -252,6 +258,7 @@ const banks={
 ["What does galactic redshift help measure?",["Cosmic motion and expansion","Planet mass","Star age alone","Moon size"],0],
 ["What is M87 famous for?",["Its supermassive black hole image","Being a planet","A nearby moon","A comet"],0]
 ],
+
 "Team Space Explorers":[
 ["What was the first artificial satellite?",["Sputnik 1","Voyager 1","Apollo 11","Hubble"],0],
 ["Which organisation runs India's space programme?",["ISRO","NASA","ESA","JAXA"],0],
@@ -284,6 +291,7 @@ const banks={
 ["What is Gaganyaan?",["India's human spaceflight programme","A Mars rover","A lunar telescope","A weather satellite"],0],
 ["What is a mission trajectory?",["Planned path through space","A planet's colour","A star's temperature","A rocket's name"],0]
 ],
+
 "Team Planetary Science":[
 ["Which planet is called the Red Planet?",["Mars","Venus","Jupiter","Mercury"],0],
 ["Which is the largest planet?",["Jupiter","Earth","Mars","Neptune"],0],
@@ -316,6 +324,7 @@ const banks={
 ["What is a super-Earth?",["Exoplanet larger than Earth but smaller than Neptune in many classifications","A star","A moon","A comet"],0],
 ["What is a planetary system?",["Star and orbiting bodies","Only one planet","A galaxy cluster","A nebula"],0]
 ],
+
 "Team Neutron Star":[
 ["What is a neutron star?",["Dense stellar remnant","Planet","Comet","Galaxy"],0],
 ["Neutron stars can form after what event?",["Supernova","Solar eclipse","Meteor shower","Aurora"],0],
@@ -354,197 +363,394 @@ let participant=null,current=0,answers={},time=1800,interval=null;
 let active=false,submitting=false,stream=null,questions=[];
 
 function show(id){
- ["login","instructions","exam","submitted","adminLogin","adminDashboard"]
- .forEach(x=>document.getElementById(x).classList.add("hidden"));
- document.getElementById(id).classList.remove("hidden");
- window.scrollTo(0,0);
+  ["login","instructions","exam","submitted","adminLogin","adminDashboard"]
+  .forEach(x=>document.getElementById(x).classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  window.scrollTo(0,0);
 }
-function message(id,text){
- const el=document.getElementById(id);
- el.textContent=text;
- el.classList.remove("hidden");
-function login(){
-  const n = document.getElementById("name").value.trim();
-  const c = document.getElementById("code").value.trim().toUpperCase();
 
-  if(!n || !c){
+function message(id,text){
+  const el=document.getElementById(id);
+  el.textContent=text;
+  el.classList.remove("hidden");
+}
+
+function login(){
+  const n=document.getElementById("name").value.trim();
+  const c=document.getElementById("code").value.trim().toUpperCase();
+
+  if(!n||!c){
     message("message","Please enter your registered name and unique code.");
     return;
   }
 
-  const person = participants[c];
+  const person=participants[c];
 
-  if(!person || person.name.toLowerCase() !== n.toLowerCase()){
+  if(!person||person.name.toLowerCase()!==n.toLowerCase()){
     message("message","Invalid name or examination code. Please check your details.");
     return;
   }
 
-  participant = {
-    name: person.name,
-    code: c,
-    team: person.team
+  participant={
+    name:person.name,
+    code:c,
+    team:person.team
   };
 
   document.getElementById("message").classList.add("hidden");
-  document.getElementById("teamName").textContent =
-    "Assigned team: " + participant.team;
+  document.getElementById("teamName").textContent=
+    "Assigned team: "+participant.team;
 
   show("instructions");
 }
- }else message("message","Invalid name or examination code.");
-}
+
 function adminLogin(){
- const entered=document.getElementById("adminId").value.trim();
- if(entered!==ADMIN_ID){message("adminMessage","Invalid Admin ID.");return;}
- document.getElementById("adminMessage").classList.add("hidden");
- show("adminDashboard");loadSubmissions();
+  const entered=document.getElementById("adminId").value.trim();
+
+  if(entered!==ADMIN_ID){
+    message("adminMessage","Invalid Admin ID.");
+    return;
+  }
+
+  document.getElementById("adminMessage").classList.add("hidden");
+  show("adminDashboard");
+  loadSubmissions();
 }
-function adminLogout(){document.getElementById("adminId").value="";show("login");}
+
+function adminLogout(){
+  document.getElementById("adminId").value="";
+  show("login");
+}
 
 async function loadSubmissions(){
- const list=document.getElementById("submissionList");
- const count=document.getElementById("submissionCount");
- list.innerHTML="";count.textContent="Loading submissions...";
- if(!databaseReady){count.textContent="Database unavailable: "+databaseError;return;}
- try{
-  const {data,error}=await db.from("exam_submissions")
-   .select("id,participant_name,team,answers,submitted_at,status")
-   .order("submitted_at",{ascending:false});
-  if(error)throw error;
-  count.textContent="Total submissions: "+data.length;
-  if(!data.length){list.textContent="No examinations submitted yet.";return;}
-  data.forEach((exam,index)=>{
-   const card=document.createElement("div");card.className="admin-item";
-   const heading=document.createElement("h3");heading.textContent=(index+1)+". "+(exam.participant_name||"Unknown participant");
-   const team=document.createElement("p");team.textContent="Team: "+exam.team;
-   const date=document.createElement("p");date.textContent="Submitted: "+new Date(exam.submitted_at).toLocaleString();
-   const status=document.createElement("p");status.textContent="Status: "+exam.status;
-   const answerTitle=document.createElement("h4");answerTitle.textContent="Submitted answers";
-   const answerBox=document.createElement("pre");answerBox.textContent=JSON.stringify(exam.answers,null,2);
-   card.append(heading,team,date,status,answerTitle,answerBox);list.appendChild(card);
-  });
- }catch(error){console.error(error);count.textContent="Could not load submissions: "+error.message;}
+  const list=document.getElementById("submissionList");
+  const count=document.getElementById("submissionCount");
+
+  list.innerHTML="";
+  count.textContent="Loading submissions...";
+
+  if(!databaseReady){
+    count.textContent="Database unavailable: "+databaseError;
+    return;
+  }
+
+  try{
+    const {data,error}=await db.from("exam_submissions")
+      .select("id,participant_name,participant_code,team,answers,proctoring_data,submitted_at,status")
+      .order("submitted_at",{ascending:false});
+
+    if(error)throw error;
+
+    count.textContent="Total submissions: "+data.length;
+
+    if(!data.length){
+      list.textContent="No examinations submitted yet.";
+      return;
+    }
+
+    data.forEach((exam,index)=>{
+      const card=document.createElement("div");
+      card.className="admin-item";
+
+      const heading=document.createElement("h3");
+      heading.textContent=(index+1)+". "+(exam.participant_name||"Unknown participant");
+
+      const code=document.createElement("p");
+      code.textContent="Participant ID: "+(exam.participant_code||"Not recorded");
+
+      const team=document.createElement("p");
+      team.textContent="Team: "+(exam.team||"Not recorded");
+
+      const date=document.createElement("p");
+      date.textContent="Submitted: "+
+        (exam.submitted_at?new Date(exam.submitted_at).toLocaleString():"Not recorded");
+
+      const status=document.createElement("p");
+      status.textContent="Status: "+(exam.status||"Not recorded");
+
+      const reportTitle=document.createElement("h4");
+      reportTitle.textContent="Proctoring summary";
+
+      const reportBox=document.createElement("pre");
+      reportBox.textContent=JSON.stringify(exam.proctoring_data||{},null,2);
+
+      const answerTitle=document.createElement("h4");
+      answerTitle.textContent="Submitted answers";
+
+      const answerBox=document.createElement("pre");
+      answerBox.textContent=JSON.stringify(exam.answers||{},null,2);
+
+      card.append(
+        heading,code,team,date,status,
+        reportTitle,reportBox,answerTitle,answerBox
+      );
+
+      list.appendChild(card);
+    });
+
+  }catch(error){
+    console.error(error);
+    count.textContent="Could not load submissions: "+error.message;
+  }
 }
 
 async function startExam(){
- if(!participant){show("login");return;}
- questions=banks[participant.team];
- if(!questions||questions.length!==30){alert("The question bank is unavailable.");return;}
-
- current=0;answers={};time=1800;active=true;submitting=false;
- document.getElementById("examTeam").textContent=participant.team;
- document.getElementById("events").innerHTML="";
- document.getElementById("warningArea").innerHTML="";
- document.getElementById("timer").textContent="30:00";
- show("exam");log("Examination started.");
-
- try{
-  if(!navigator.mediaDevices?.getUserMedia)throw new Error("Camera and microphone access is not supported in this browser.");
-  stream=await navigator.mediaDevices.getUserMedia({
-   video:{facingMode:"user"},
-   audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}
-  });
-  document.getElementById("camera").srcObject=stream;
- }catch(error){
-  console.warn("Media permission unavailable:",error);
-  showWarning("Camera or microphone permission is unavailable. The examination can continue, but related checks are disabled.");
- }
-
- displayQuestion();
- clearInterval(interval);
- interval=setInterval(updateTimer,1000);
-
- if(stream){
-  if(window.startAudioMonitoring)window.startAudioMonitoring(stream);
-  if(window.startFaceMonitoring){
-   try{await window.startFaceMonitoring();}
-   catch(error){console.warn(error);showWarning("Camera analysis could not start. This is not a misconduct finding.");}
+  if(!participant){
+    show("login");
+    return;
   }
- }
+
+  questions=banks[participant.team];
+
+  if(!questions||questions.length!==30){
+    alert("The question bank is unavailable.");
+    return;
+  }
+
+  current=0;
+  answers={};
+  time=1800;
+  active=true;
+  submitting=false;
+
+  document.getElementById("examTeam").textContent=participant.team;
+  document.getElementById("events").innerHTML="";
+  document.getElementById("warningArea").innerHTML="";
+  document.getElementById("timer").textContent="30:00";
+
+  show("exam");
+  log("Examination started.");
+
+  try{
+    if(!navigator.mediaDevices?.getUserMedia){
+      throw new Error("Camera and microphone access is not supported in this browser.");
+    }
+
+    stream=await navigator.mediaDevices.getUserMedia({
+      video:{facingMode:"user"},
+      audio:{
+        echoCancellation:true,
+        noiseSuppression:true,
+        autoGainControl:true
+      }
+    });
+
+    document.getElementById("camera").srcObject=stream;
+
+  }catch(error){
+    console.warn("Media permission unavailable:",error);
+    showWarning("Camera or microphone permission is unavailable. The examination can continue, but related checks are disabled.");
+  }
+
+  displayQuestion();
+
+  clearInterval(interval);
+  interval=setInterval(updateTimer,1000);
+
+  if(stream){
+    if(window.startAudioMonitoring){
+      window.startAudioMonitoring(stream);
+    }
+
+    if(window.startFaceMonitoring){
+      try{
+        await window.startFaceMonitoring();
+      }catch(error){
+        console.warn(error);
+        showWarning("Camera analysis could not start. This is not a misconduct finding.");
+      }
+    }
+  }
 }
 
 function displayQuestion(){
- const q=questions[current];
- document.getElementById("progress").textContent=
-  "Question "+(current+1)+" of "+questions.length+" | Answered: "+Object.keys(answers).length;
- document.getElementById("question").textContent=q[0];
- const options=document.getElementById("options");options.innerHTML="";
- q[1].forEach((value,index)=>{
-  const label=document.createElement("label");label.className="option";
-  const radio=document.createElement("input");radio.type="radio";radio.name="answer";
-  radio.value=index;radio.checked=answers[current]===index;
-  radio.addEventListener("change",()=>{answers[current]=index;displayQuestion();});
-  label.append(radio,document.createTextNode(" "+value));options.appendChild(label);
- });
-}
-function nextQuestion(){if(current<questions.length-1){current++;displayQuestion();}}
-function previousQuestion(){if(current>0){current--;displayQuestion();}}
-function updateTimer(){
- if(!active)return;time--;
- document.getElementById("timer").textContent=
-  String(Math.floor(time/60)).padStart(2,"0")+":"+String(time%60).padStart(2,"0");
- if(time<=0){clearInterval(interval);submitExam(true);}
-}
-function confirmSubmit(){
- if(!active||submitting)return;
- if(confirm("Are you sure you want to submit your examination?"))submitExam(false);
-}
-async function submitExam(auto=false){
- if(!active||submitting)return;
- if(!databaseReady){alert("Submission cannot be saved. Check the Supabase setup.");return;}
- submitting=true;
- const button=document.querySelector('#exam button[onclick="confirmSubmit()"]');
- if(button){button.disabled=true;button.textContent="Submitting...";}
- clearInterval(interval);
- try{
-  const {error}=await db.from("exam_submissions").insert({
-   participant_id:null,participant_name:participant.name,team:participant.team,
-   answers:answers,status:auto?"auto_submitted":"submitted"
+  const q=questions[current];
+
+  document.getElementById("progress").textContent=
+    "Question "+(current+1)+" of "+questions.length+
+    " | Answered: "+Object.keys(answers).length;
+
+  document.getElementById("question").textContent=q[0];
+
+  const options=document.getElementById("options");
+  options.innerHTML="";
+
+  q[1].forEach((value,index)=>{
+    const label=document.createElement("label");
+    label.className="option";
+
+    const radio=document.createElement("input");
+    radio.type="radio";
+    radio.name="answer";
+    radio.value=index;
+    radio.checked=answers[current]===index;
+
+    radio.addEventListener("change",()=>{
+      answers[current]=index;
+      displayQuestion();
+    });
+
+    label.append(radio,document.createTextNode(" "+value));
+    options.appendChild(label);
   });
-  if(error)throw error;
-  active=false;
-  stopAllMonitoring();
-  if(stream){stream.getTracks().forEach(track=>track.stop());stream=null;}
-  document.getElementById("submitMessage").textContent=auto
-   ?"Time ended. Your examination was automatically submitted successfully."
-   :"Your examination was successfully submitted.";
-  show("submitted");
- }catch(error){
-  console.error("Submission failed:",error);submitting=false;
-  if(button){button.disabled=false;button.textContent="Submit Examination";}
-  alert("Submission failed: "+error.message+"\nYour answers are still on this page. Please try again.");
- }
 }
+
+function nextQuestion(){
+  if(current<questions.length-1){
+    current++;
+    displayQuestion();
+  }
+}
+
+function previousQuestion(){
+  if(current>0){
+    current--;
+    displayQuestion();
+  }
+}
+
+function updateTimer(){
+  if(!active)return;
+
+  time--;
+
+  document.getElementById("timer").textContent=
+    String(Math.floor(time/60)).padStart(2,"0")+":"+
+    String(time%60).padStart(2,"0");
+
+  if(time<=0){
+    clearInterval(interval);
+    submitExam(true);
+  }
+}
+
+function confirmSubmit(){
+  if(!active||submitting)return;
+
+  if(confirm("Are you sure you want to submit your examination?")){
+    submitExam(false);
+  }
+}
+
+async function submitExam(auto=false){
+  if(!active||submitting)return;
+
+  if(!databaseReady){
+    alert("Submission cannot be saved. Check the Supabase setup.");
+    return;
+  }
+
+  submitting=true;
+
+  const button=document.querySelector('#exam button[onclick="confirmSubmit()"]');
+
+  if(button){
+    button.disabled=true;
+    button.textContent="Submitting...";
+  }
+
+  clearInterval(interval);
+
+  try{
+    const proctoringReport=window.getProctoringReport
+      ?window.getProctoringReport()
+      :{};
+
+    const {error}=await db.from("exam_submissions").insert({
+      participant_id:null,
+      participant_name:participant.name,
+      participant_code:participant.code,
+      team:participant.team,
+      answers:answers,
+      proctoring_data:proctoringReport,
+      status:auto?"auto_submitted":"submitted"
+    });
+
+    if(error)throw error;
+
+    active=false;
+    stopAllMonitoring();
+
+    if(stream){
+      stream.getTracks().forEach(track=>track.stop());
+      stream=null;
+    }
+
+    document.getElementById("submitMessage").textContent=auto
+      ?"Time ended. Your examination was automatically submitted successfully."
+      :"Your examination was successfully submitted.";
+
+    show("submitted");
+
+  }catch(error){
+    console.error("Submission failed:",error);
+    submitting=false;
+
+    if(button){
+      button.disabled=false;
+      button.textContent="Submit Examination";
+    }
+
+    alert("Submission failed: "+error.message+
+      "\nYour answers are still on this page. Please try again.");
+  }
+}
+
 function enterFullscreen(){
- if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(console.warn);
+  if(!document.fullscreenElement){
+    document.documentElement.requestFullscreen?.().catch(console.warn);
+  }
 }
+
 function log(text){
- if(!active)return;
- const item=document.createElement("div");item.className="notice";
- item.textContent=text+" — "+new Date().toLocaleTimeString();
- document.getElementById("events").prepend(item);
+  if(!active)return;
+
+  const item=document.createElement("div");
+  item.className="notice";
+  item.textContent=text+" — "+new Date().toLocaleTimeString();
+
+  document.getElementById("events").prepend(item);
 }
+
 function showWarning(text){
- if(!active)return;
- const item=document.createElement("div");item.className="warning";
- item.textContent="NOTICE: "+text;
- document.getElementById("warningArea").prepend(item);
- log("Notice: "+text);
+  if(!active)return;
+
+  const item=document.createElement("div");
+  item.className="warning";
+  item.textContent="NOTICE: "+text;
+
+  document.getElementById("warningArea").prepend(item);
+  log("Notice: "+text);
 }
+
 function stopAllMonitoring(){
- if(window.stopFaceMonitoring)window.stopFaceMonitoring();
- if(window.stopAudioMonitoring)window.stopAudioMonitoring();
+  if(window.stopFaceMonitoring)window.stopFaceMonitoring();
+  if(window.stopAudioMonitoring)window.stopAudioMonitoring();
 }
+
 window.isExamActive=()=>active;
 window.showExamWarning=showWarning;
+window.showWarning=showWarning;
+
 document.addEventListener("visibilitychange",()=>{
- if(document.hidden&&active)showWarning("The examination tab is not currently visible.");
+  if(document.hidden&&active){
+    showWarning("The examination tab is not currently visible.");
+  }
 });
+
 document.addEventListener("fullscreenchange",()=>{
- if(!document.fullscreenElement&&active)showWarning("Fullscreen mode was exited.");
+  if(!document.fullscreenElement&&active){
+    showWarning("Fullscreen mode was exited.");
+  }
 });
-window.addEventListener("offline",()=>{if(active)showWarning("Internet connection lost.");});
-window.addEventListener("online",()=>{if(active)log("Internet connection restored.");});
+
+window.addEventListener("offline",()=>{
+  if(active)showWarning("Internet connection lost.");
+});
+
+window.addEventListener("online",()=>{
+  if(active)log("Internet connection restored.");
+});
 </script>
 
 <script type="module">
@@ -554,220 +760,231 @@ import {
 } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm";
 
 let landmarker;
-let running = false;
-let frameId = null;
+let running=false;
+let frameId=null;
 
-let baseline = null;
-let calibration = [];
+let baseline=null;
+let calibration=[];
 
-let eyeStart = null;
-let headStart = null;
-let faceStart = null;
-let multipleStart = null;
+let eyeStart=null;
+let headStart=null;
+let faceStart=null;
+let multipleStart=null;
 
-let eyeCounted = false;
-let headCounted = false;
-let faceCounted = false;
-let multipleCounted = false;
+let eyeCounted=false;
+let headCounted=false;
+let faceCounted=false;
+let multipleCounted=false;
 
-let misconductCount = 0;
-const misconductCounts = {
-  eyes_away: 0,
-  head_turned: 0,
-  face_missing: 0,
-  multiple_people: 0
+let misconductCount=0;
+
+const misconductCounts={
+  eyes_away:0,
+  head_turned:0,
+  face_missing:0,
+  multiple_people:0
 };
-const video = document.getElementById("camera");
 
-const EYE_TIME = 5000;
-const OTHER_TIME = 1000;
+const video=document.getElementById("camera");
 
-function warning(category, message) {
+const EYE_TIME=5000;
+const OTHER_TIME=1000;
+
+function warning(category,message){
   misconductCount++;
   misconductCounts[category]++;
 
-  if (typeof window.showWarning === "function") {
+  if(typeof window.showWarning==="function"){
     window.showWarning(message);
-  } else {
+  }else{
     console.warn(message);
   }
 }
 
-function eyePosition(p, iris, a, b, upper, lower) {
-  const width = Math.max(
-    Math.hypot(p[a].x - p[b].x, p[a].y - p[b].y),
+function eyePosition(p,iris,a,b,upper,lower){
+  const width=Math.max(
+    Math.hypot(p[a].x-p[b].x,p[a].y-p[b].y),
     0.001
   );
 
-  const height = Math.max(
-    Math.abs(p[upper].y - p[lower].y),
+  const height=Math.max(
+    Math.abs(p[upper].y-p[lower].y),
     0.001
   );
 
   return {
-    x: (p[iris].x - (p[a].x + p[b].x) / 2) / width,
-    y: (p[iris].y - (p[upper].y + p[lower].y) / 2) / height
+    x:(p[iris].x-(p[a].x+p[b].x)/2)/width,
+    y:(p[iris].y-(p[upper].y+p[lower].y)/2)/height
   };
 }
 
-function measurements(p) {
-  const left = eyePosition(p, 468, 33, 133, 159, 145);
-  const right = eyePosition(p, 473, 362, 263, 386, 374);
+function measurements(p){
+  const left=eyePosition(p,468,33,133,159,145);
+  const right=eyePosition(p,473,362,263,386,374);
 
-  const eyeX = (p[33].x + p[133].x + p[362].x + p[263].x) / 4;
-  const eyeY = (p[33].y + p[133].y + p[362].y + p[263].y) / 4;
+  const eyeX=(p[33].x+p[133].x+p[362].x+p[263].x)/4;
+  const eyeY=(p[33].y+p[133].y+p[362].y+p[263].y)/4;
 
-  const width = Math.max(Math.abs(p[263].x - p[33].x), 0.001);
-  const height = Math.max(Math.abs(p[152].y - eyeY), 0.001);
+  const width=Math.max(Math.abs(p[263].x-p[33].x),0.001);
+  const height=Math.max(Math.abs(p[152].y-eyeY),0.001);
 
   return {
-    leftX: left.x,
-    leftY: left.y,
-    rightX: right.x,
-    rightY: right.y,
-    headX: (p[1].x - eyeX) / width,
-    headY: (p[1].y - eyeY) / height
+    leftX:left.x,
+    leftY:left.y,
+    rightX:right.x,
+    rightY:right.y,
+    headX:(p[1].x-eyeX)/width,
+    headY:(p[1].y-eyeY)/height
   };
 }
 
-function average(values) {
-  const result = {};
-  for (const key of Object.keys(values[0])) {
-    result[key] =
-      values.reduce((sum, item) => sum + item[key], 0) / values.length;
+function average(values){
+  const result={};
+
+  for(const key of Object.keys(values[0])){
+    result[key]=values.reduce((sum,item)=>sum+item[key],0)/values.length;
   }
+
   return result;
 }
 
-async function startFaceMonitoring() {
-  if (!video.srcObject) return;
+async function startFaceMonitoring(){
+  if(!video.srcObject)return;
 
-  const vision = await FilesetResolver.forVisionTasks(
+  const vision=await FilesetResolver.forVisionTasks(
     "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
   );
 
-  landmarker = await FaceLandmarker.createFromOptions(vision, {
-    baseOptions: {
+  landmarker=await FaceLandmarker.createFromOptions(vision,{
+    baseOptions:{
       modelAssetPath:
         "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"
     },
-    runningMode: "VIDEO",
-    numFaces: 4
+    runningMode:"VIDEO",
+    numFaces:4
   });
 
-  running = true;
-  baseline = null;
-  calibration = [];
+  running=true;
+  baseline=null;
+  calibration=[];
 
-  misconductCount = 0;
+  misconductCount=0;
+  misconductCounts.eyes_away=0;
+  misconductCounts.head_turned=0;
+  misconductCounts.face_missing=0;
+  misconductCounts.multiple_people=0;
 
-  eyeStart = headStart = faceStart = multipleStart = null;
-
-  eyeCounted = headCounted = faceCounted = multipleCounted = false;
+  eyeStart=headStart=faceStart=multipleStart=null;
+  eyeCounted=headCounted=faceCounted=multipleCounted=false;
 
   monitor();
 }
 
-function monitor() {
-  if (!running) return;
+function monitor(){
+  if(!running)return;
 
-  if (video.readyState >= 2) {
-    const result = landmarker.detectForVideo(video, performance.now());
-    const faces = result.faceLandmarks || [];
-    const now = Date.now();
+  if(video.readyState>=2){
+    const result=landmarker.detectForVideo(video,performance.now());
+    const faces=result.faceLandmarks||[];
+    const now=Date.now();
 
     // NO FACE: 1 second
-    if (faces.length === 0) {
-      faceStart ??= now;
+    if(faces.length===0){
+      faceStart??=now;
 
-      if (now - faceStart >= OTHER_TIME && !faceCounted) {
-       warning("face_missing", "No face detected for 1 second.");
-        faceCounted = true;
+      if(now-faceStart>=OTHER_TIME&&!faceCounted){
+        warning("face_missing","No face detected for 1 second.");
+        faceCounted=true;
       }
-    } else {
-      faceStart = null;
-      faceCounted = false;
+    }else{
+      faceStart=null;
+      faceCounted=false;
     }
 
     // MULTIPLE PEOPLE: 1 second
-    if (faces.length > 1) {
-      multipleStart ??= now;
+    if(faces.length>1){
+      multipleStart??=now;
 
-      if (now - multipleStart >= OTHER_TIME && !multipleCounted) {
-        warning("multiple_people", "Multiple people detected.");
-        multipleCounted = true;
+      if(now-multipleStart>=OTHER_TIME&&!multipleCounted){
+        warning("multiple_people","Multiple people detected.");
+        multipleCounted=true;
       }
-    } else {
-      multipleStart = null;
-      multipleCounted = false;
+    }else{
+      multipleStart=null;
+      multipleCounted=false;
     }
 
-    if (faces.length > 0) {
-      const m = measurements(faces[0]);
+    if(faces.length>0){
+      const m=measurements(faces[0]);
 
       // Calibrate using the participant's initial position.
-      if (!baseline) {
+      if(!baseline){
         calibration.push(m);
 
-        if (calibration.length >= 30) {
-          baseline = average(calibration);
+        if(calibration.length>=30){
+          baseline=average(calibration);
         }
-      } else {
+      }else{
         // EYES: 5 seconds
-        const eyesAway =
-          Math.abs(m.leftX - baseline.leftX) > 0.20 ||
-          Math.abs(m.leftY - baseline.leftY) > 0.20 ||
-          Math.abs(m.rightX - baseline.rightX) > 0.20 ||
-          Math.abs(m.rightY - baseline.rightY) > 0.20;
+        const eyesAway=
+          Math.abs(m.leftX-baseline.leftX)>0.20||
+          Math.abs(m.leftY-baseline.leftY)>0.20||
+          Math.abs(m.rightX-baseline.rightX)>0.20||
+          Math.abs(m.rightY-baseline.rightY)>0.20;
 
-        if (eyesAway) {
-          eyeStart ??= now;
+        if(eyesAway){
+          eyeStart??=now;
 
-          if (now - eyeStart >= EYE_TIME && !eyeCounted) {
-            warning("eyes_away", "Eyes looking away for 5 seconds.");
-            eyeCounted = true;
+          if(now-eyeStart>=EYE_TIME&&!eyeCounted){
+            warning("eyes_away","Eyes looking away for 5 seconds.");
+            eyeCounted=true;
           }
-        } else {
-          eyeStart = null;
-          eyeCounted = false;
+        }else{
+          eyeStart=null;
+          eyeCounted=false;
         }
 
         // HEAD: 1 second
-        const headAway =
-          Math.abs(m.headX - baseline.headX) > 0.075 ||
-          Math.abs(m.headY - baseline.headY) > 0.075;
+        const headAway=
+          Math.abs(m.headX-baseline.headX)>0.075||
+          Math.abs(m.headY-baseline.headY)>0.075;
 
-        if (headAway) {
-          headStart ??= now;
+        if(headAway){
+          headStart??=now;
 
-          if (now - headStart >= OTHER_TIME && !headCounted) {
-            "warning(""head_turned"", ""Head turned away for 1 second."");"
-            headCounted = true;
+          if(now-headStart>=OTHER_TIME&&!headCounted){
+            warning("head_turned","Head turned away for 1 second.");
+            headCounted=true;
           }
-        } else {
-          headStart = null;
-          headCounted = false;
+        }else{
+          headStart=null;
+          headCounted=false;
         }
       }
     }
   }
 
-  frameId = requestAnimationFrame(monitor);
+  frameId=requestAnimationFrame(monitor);
 }
 
-// Make the event count available to your submission code.
-window.getMisconductCount = () => misconductCount;
+// Make proctoring counts available to the submission code.
+window.getMisconductCount=()=>misconductCount;
 
-window.startFaceMonitoring = startFaceMonitoring;
+window.getProctoringReport=()=>({
+  ...misconductCounts,
+  total:misconductCount
+});
 
-window.stopFaceMonitoring = () => {
-  running = false;
+window.startFaceMonitoring=startFaceMonitoring;
 
-  if (frameId) cancelAnimationFrame(frameId);
+window.stopFaceMonitoring=()=>{
+  running=false;
 
-  if (landmarker) {
+  if(frameId)cancelAnimationFrame(frameId);
+
+  if(landmarker){
     landmarker.close();
-    landmarker = null;
+    landmarker=null;
   }
 };
 </script>
@@ -778,58 +995,97 @@ let audioContext=null,audioAnimation=null,audioAnalyser=null;
 let audioStartedAt=0,audioBaselineSamples=[],audioLastWarning=0,audioLoudSince=null;
 
 function startAudioMonitoring(mediaStream){
- const track=mediaStream.getAudioTracks()[0];
- if(!track)return;
- try{
-  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-  if(!AudioContextClass)throw new Error("Audio analysis is not supported.");
-  audioContext=new AudioContextClass();
-  const source=audioContext.createMediaStreamSource(new MediaStream([track]));
-  audioAnalyser=audioContext.createAnalyser();
-  audioAnalyser.fftSize=1024;
-  source.connect(audioAnalyser);
-  audioStartedAt=Date.now();
-  audioBaselineSamples=[];audioLoudSince=null;
-  const samples=new Uint8Array(audioAnalyser.fftSize);
+  const track=mediaStream.getAudioTracks()[0];
+  if(!track)return;
 
-  function analyse(){
-   if(!window.isExamActive?.()||!audioAnalyser)return;
-   audioAnalyser.getByteTimeDomainData(samples);
-   let sum=0;
-   for(let i=0;i<samples.length;i++){
-    const v=(samples[i]-128)/128;sum+=v*v;
-   }
-   const rms=Math.sqrt(sum/samples.length);
-   if(Date.now()-audioStartedAt<2500){
-    audioBaselineSamples.push(rms);
-   }else{
-    const baseline=audioBaselineSamples.length
-     ?audioBaselineSamples.reduce((a,b)=>a+b,0)/audioBaselineSamples.length:0.008;
-    const threshold=Math.max(0.045,baseline*3.5);
-    if(rms>threshold){
-     if(audioLoudSince===null)audioLoudSince=Date.now();
-     if(Date.now()-audioLoudSince>1200&&Date.now()-audioLastWarning>12000){
-      audioLastWarning=Date.now();
-      window.showExamWarning?.("Possible speech or background sound detected. Please keep your surroundings quiet. This is only a sound-level estimate.");
-      audioLoudSince=Date.now();
-     }
-    }else audioLoudSince=null;
-   }
-   audioAnimation=requestAnimationFrame(analyse);
+  try{
+    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+    if(!AudioContextClass)throw new Error("Audio analysis is not supported.");
+
+    audioContext=new AudioContextClass();
+
+    const source=audioContext.createMediaStreamSource(new MediaStream([track]));
+    audioAnalyser=audioContext.createAnalyser();
+    audioAnalyser.fftSize=1024;
+
+    source.connect(audioAnalyser);
+
+    audioStartedAt=Date.now();
+    audioBaselineSamples=[];
+    audioLoudSince=null;
+
+    const samples=new Uint8Array(audioAnalyser.fftSize);
+
+    function analyse(){
+      if(!window.isExamActive?.()||!audioAnalyser)return;
+
+      audioAnalyser.getByteTimeDomainData(samples);
+
+      let sum=0;
+
+      for(let i=0;i<samples.length;i++){
+        const v=(samples[i]-128)/128;
+        sum+=v*v;
+      }
+
+      const rms=Math.sqrt(sum/samples.length);
+
+      if(Date.now()-audioStartedAt<2500){
+        audioBaselineSamples.push(rms);
+      }else{
+        const baseline=audioBaselineSamples.length
+          ?audioBaselineSamples.reduce((a,b)=>a+b,0)/audioBaselineSamples.length
+          :0.008;
+
+        const threshold=Math.max(0.045,baseline*3.5);
+
+        if(rms>threshold){
+          if(audioLoudSince===null)audioLoudSince=Date.now();
+
+          if(Date.now()-audioLoudSince>1200&&Date.now()-audioLastWarning>12000){
+            audioLastWarning=Date.now();
+
+            window.showExamWarning?.(
+              "Possible speech or background sound detected. Please keep your surroundings quiet. This is only a sound-level estimate."
+            );
+
+            audioLoudSince=Date.now();
+          }
+        }else{
+          audioLoudSince=null;
+        }
+      }
+
+      audioAnimation=requestAnimationFrame(analyse);
+    }
+
+    analyse();
+
+  }catch(error){
+    console.warn("Microphone analysis unavailable:",error);
+    window.showExamWarning?.("Microphone sound analysis is unavailable.");
   }
-  analyse();
- }catch(error){
-  console.warn("Microphone analysis unavailable:",error);
-  window.showExamWarning?.("Microphone sound analysis is unavailable.");
- }
 }
+
 function stopAudioMonitoring(){
- if(audioAnimation){cancelAnimationFrame(audioAnimation);audioAnimation=null;}
- if(audioContext){audioContext.close().catch(()=>{});audioContext=null;}
- audioAnalyser=null;audioBaselineSamples=[];audioLoudSince=null;
+  if(audioAnimation){
+    cancelAnimationFrame(audioAnimation);
+    audioAnimation=null;
+  }
+
+  if(audioContext){
+    audioContext.close().catch(()=>{});
+    audioContext=null;
+  }
+
+  audioAnalyser=null;
+  audioBaselineSamples=[];
+  audioLoudSince=null;
 }
+
 window.startAudioMonitoring=startAudioMonitoring;
 window.stopAudioMonitoring=stopAudioMonitoring;
 </script>
+
 </body>
 </html>
